@@ -1,0 +1,210 @@
+-- ১. সিস্টেম সেটিংস (বিলিং তারিখ, ১১ তারিখে এসএমএস, জিমের নাম ইত্যাদি)
+CREATE TABLE system_settings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    setting_key VARCHAR(100) NOT NULL UNIQUE,
+    setting_value TEXT NOT NULL,
+    description VARCHAR(255),
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- ২. জয়েনিং টিপস ও গাইডলাইন
+CREATE TABLE joining_tips (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(150) NOT NULL,
+    tip_content TEXT NOT NULL,
+    display_order INT DEFAULT 1,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+-- ৩. ট্রেইনারদের তালিকা
+CREATE TABLE trainers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(120) NOT NULL,
+    father_name VARCHAR(120),
+    phone VARCHAR(20) NOT NULL UNIQUE,
+    address TEXT,
+    specialization VARCHAR(150),
+    monthly_salary DECIMAL(10,2) DEFAULT 0.00,
+    joined_date DATE,
+    status ENUM('active', 'inactive') DEFAULT 'active'
+);
+
+-- ৪. টাইম শিডিউল (কবে থেকে কবে, কোন দিন, কোন সময়)
+CREATE TABLE time_schedules (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(120) NOT NULL, -- যেমন: Morning Batch, Evening Shift
+    trainer_id INT,
+    day_of_week ENUM('saturday', 'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'daily') NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    effective_from DATE NOT NULL,
+    effective_to DATE,
+    is_active BOOLEAN DEFAULT TRUE,
+    FOREIGN KEY (trainer_id) REFERENCES trainers(id) ON DELETE SET NULL
+);
+
+-- ৫. জিমের প্যাকেজ বা প্ল্যানসমূহ (ডেইলি, মান্থলি, ৩ মাস, ২ বছর সব এখান থেকে আসবে)
+CREATE TABLE plans (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    plan_name VARCHAR(120) NOT NULL, -- যেমন: Daily Pass, Monthly Regular, 3 Months Saver, 2 Years VIP
+    billing_cycle ENUM('daily', 'monthly', 'custom_duration') NOT NULL, 
+    duration_days INT NOT NULL, -- Daily=1, Monthly=30, 3 Months=90, 2 Years=730
+    default_admission_fee DECIMAL(10,2) DEFAULT 0.00,
+    default_fee DECIMAL(10,2) NOT NULL, -- প্ল্যানের সাধারণ ফি
+    is_auto_monthly_bill BOOLEAN DEFAULT FALSE, -- TRUE হলে প্রতি মাসে অটো বিল জেনারেট হবে (যেমন মান্থলি প্ল্যানের জন্য)
+    description TEXT,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE members (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    member_code VARCHAR(30) UNIQUE,
+    full_name VARCHAR(120) NOT NULL,
+    father_name VARCHAR(120),
+    phone VARCHAR(20) NOT NULL UNIQUE,
+    emergency_contact VARCHAR(20),            -- জরুরি যোগাযোগ
+    email VARCHAR(120),
+    date_of_birth DATE,                       -- বয়সের জন্য
+    blood_group VARCHAR(5),                   -- রক্তের গ্রুপ
+    address TEXT,
+    photo_url VARCHAR(255),                   -- মেম্বারের ছবি
+    gender ENUM('male', 'female', 'other') NOT NULL,
+    registration_source ENUM('online', 'offline') NOT NULL DEFAULT 'offline',
+    
+    -- প্ল্যান এবং নির্ধারিত ফি
+    plan_id INT NOT NULL,
+    admission_fee DECIMAL(10,2) DEFAULT 0.00,
+    agreed_fee DECIMAL(10,2) NOT NULL,
+    plan_start_date DATE NOT NULL,
+    plan_end_date DATE NULL,
+    
+    assigned_trainer_id INT,
+    schedule_id INT,
+    height_cm DECIMAL(5,2),
+    current_weight_kg DECIMAL(5,2),
+    target_weight_kg DECIMAL(5,2),
+    medical_notes TEXT,                       -- ইনজুরি বা স্বাস্থ্যগত নোট
+    status ENUM('active', 'inactive', 'frozen', 'expired') DEFAULT 'active',
+    joined_at DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (plan_id) REFERENCES plans(id) ON DELETE RESTRICT,
+    FOREIGN KEY (assigned_trainer_id) REFERENCES trainers(id) ON DELETE SET NULL,
+    FOREIGN KEY (schedule_id) REFERENCES time_schedules(id) ON DELETE SET NULL,
+    
+    INDEX idx_status (status),
+    INDEX idx_plan_end (plan_end_date)
+);
+
+-- ৭. অটো-জেনারেটেড বিল / বকেয়া লেজার (মান্থলি অটো বিল ও প্যাকেজ বিল উভয়ের জন্য)
+CREATE TABLE member_bills (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    member_id INT NOT NULL,
+    plan_id INT NOT NULL,
+    bill_type ENUM('admission', 'monthly_auto', 'package_bill', 'daily_bill') NOT NULL,
+    billing_period DATE NOT NULL, -- যেমন: মান্থলি হলে মাসের ১ তারিখ (2026-11-01)
+    gross_fee DECIMAL(10,2) NOT NULL, -- members.agreed_fee থেকে আসবে
+    discount_amount DECIMAL(10,2) DEFAULT 0.00,
+    paid_amount DECIMAL(10,2) DEFAULT 0.00,
+    -- বকেয়া অটোমেটিক হিসাব হবে:
+    due_amount DECIMAL(10,2) GENERATED ALWAYS AS (gross_fee - discount_amount - paid_amount) STORED,
+    status ENUM('unpaid', 'partial', 'paid') DEFAULT 'unpaid',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_auto_bill (member_id, bill_type, billing_period),
+    FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE,
+    FOREIGN KEY (plan_id) REFERENCES plans(id)
+);
+
+-- ৮. পেমেন্ট রিসিভ টেবিল (ভর্তি ফি, আংশিক পেমেন্ট বা একাধিক মাসের টাকা জমা নেওয়ার জন্য)
+CREATE TABLE payments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    member_id INT NOT NULL,
+    bill_id INT NULL, -- কোন বিলের বিপরীতে টাকা দিচ্ছে (একাধিক মাসের হলে আলাদা রো বা অ্যালোকেশন)
+    amount_paid DECIMAL(10,2) NOT NULL,
+    discount_given DECIMAL(10,2) DEFAULT 0.00,
+    payment_method ENUM('cash', 'bkash', 'nagad', 'card', 'bank') NOT NULL,
+    payment_date DATE NOT NULL,
+    notes VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE,
+    FOREIGN KEY (bill_id) REFERENCES member_bills(id) ON DELETE SET NULL
+);
+
+-- ৯. এসএমএস লগ (১১ তারিখে অ্যাক্টিভ মেম্বারদের বকেয়া মেসেজ পাঠানোর রেকর্ড)
+CREATE TABLE sms_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    member_id INT NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    message_body TEXT NOT NULL,
+    due_amount DECIMAL(10,2),
+    status ENUM('pending', 'sent', 'failed') DEFAULT 'pending',
+    sent_at TIMESTAMP NULL,
+    FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+);
+
+-- ১০. অ্যাটেন্ডেন্স টেবিল (মেম্বার ও ট্রেইনার)
+CREATE TABLE attendance (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_type ENUM('member', 'trainer') NOT NULL,
+    member_id INT NULL,
+    trainer_id INT NULL,
+    schedule_id INT NULL,
+    attendance_date DATE NOT NULL,
+    check_in_time TIME NOT NULL,
+    check_out_time TIME NULL,
+    FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE,
+    FOREIGN KEY (trainer_id) REFERENCES trainers(id) ON DELETE CASCADE,
+    FOREIGN KEY (schedule_id) REFERENCES time_schedules(id) ON DELETE SET NULL
+);
+
+-- ১১. ডায়েট কন্ট্রোল: ডায়েট চার্ট
+CREATE TABLE diet_plans (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    member_id INT NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    daily_calorie_target INT,
+    start_date DATE NOT NULL,
+    end_date DATE,
+    is_active BOOLEAN DEFAULT TRUE,
+    notes TEXT,
+    FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+);
+
+-- ১২. ডায়েট কন্ট্রোল: প্রতিদিনের মিল/খাবার
+CREATE TABLE diet_meals (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    diet_plan_id INT NOT NULL,
+    meal_type ENUM('breakfast', 'morning_snack', 'lunch', 'evening_snack', 'dinner', 'post_workout') NOT NULL,
+    meal_time TIME,
+    food_items TEXT NOT NULL,
+    calories INT,
+    FOREIGN KEY (diet_plan_id) REFERENCES diet_plans(id) ON DELETE CASCADE
+);
+
+INSERT INTO plans (plan_name, billing_cycle, duration_days, default_admission_fee, default_fee, is_auto_monthly_bill) VALUES
+('Daily Basis', 'daily', 1, 0.00, 100.00, FALSE),
+('Monthly Regular', 'monthly', 30, 500.00, 1000.00, TRUE),
+('3 Months Package', 'custom_duration', 90, 500.00, 2700.00, FALSE),
+('2 Years VIP Package', 'custom_duration', 730, 0.00, 18000.00, FALSE);
+
+
+INSERT IGNORE INTO member_bills (member_id, plan_id, bill_type, billing_period, gross_fee)
+SELECT m.id, m.plan_id, 'monthly_auto', DATE_FORMAT(CURRENT_DATE, '%Y-%m-01'), m.agreed_fee
+FROM members m
+JOIN plans p ON m.plan_id = p.id
+WHERE m.status = 'active' 
+  AND p.is_auto_monthly_bill = TRUE;
+
+
+  SELECT 
+    m.full_name,
+    m.phone,
+    p.plan_name,
+    SUM(mb.due_amount) AS total_due
+FROM members m
+JOIN plans p ON m.plan_id = p.id
+JOIN member_bills mb ON m.id = mb.member_id
+WHERE m.status = 'active'
+  AND mb.due_amount > 0
+GROUP BY m.id, m.full_name, m.phone, p.plan_name;
