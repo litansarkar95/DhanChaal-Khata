@@ -30,7 +30,7 @@ class Parties extends Admin_Controller
 
     $this->pagination->initialize([
         'total_rows' => $total_rows,
-        'per_page'   => 1,
+        'per_page'   => 10,
         'action'     => $base_action,
         'page_field' => 'page',
         'label'      => 'entries',

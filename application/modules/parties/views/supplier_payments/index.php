@@ -92,8 +92,8 @@ $toVal   = !empty($to_date) ? date('d-m-Y', strtotime((string) $to_date)) : $tod
             $pType = $row->payment_type ?? 'Due_Payment';
             $typeLabel = ($pType === 'Advance') ? 'Advance' : 'Due Payment';
             $typeBadge = ($pType === 'Advance') ? 'info' : 'warning';
-            $editUrl = site_url('supplier_payments/edit/' . $id);
-            $deleteUrl = site_url('supplier_payments/delete/' . $id);
+            $editUrl = site_url('parties/supplier_payments/edit/' . $id);
+            $deleteUrl = site_url('parties/supplier_payments/delete/' . $id);
 
             $rawDate = trim((string) ($row->payment_date ?? ''));
             $isValidSqlDate = ($rawDate !== '' && $rawDate !== '0000-00-00' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $rawDate));

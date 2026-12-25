@@ -11,19 +11,22 @@ class Accounting extends Admin_Controller
 
     public function index()
     {
-        $raw_date   = $this->input->get('as_on_date', TRUE);
-        $as_on_date = !empty($raw_date) ? date('Y-m-d', strtotime($raw_date)) : date('Y-m-d');
+        $today = date('d-m-Y');
+        $raw_date = trim((string) $this->input->get('as_on_date', true));
+        $ts = $raw_date !== '' ? strtotime($raw_date) : false;
+        $as_on_date_display = ($ts !== false) ? date('d-m-Y', $ts) : $today;
+        $as_on_date_sql = date('Y-m-d', strtotime($as_on_date_display));
 
-        $summary = $this->accounting_model->get_summary($as_on_date);
+        $summary = $this->accounting_model->get_summary($as_on_date_sql);
 
         $data = [
             'active'     => 'accounting_dashboard',
             'title'      => 'Accounting Dashboard Summary',
-            'as_on_date' => $as_on_date,
+            'as_on_date' => $as_on_date_display,
             'summary'    => $summary,
             'setting'    => $this->db->table_exists('setting') ? $this->db->get('setting')->row() : null,
         ];
-  $this->render('reports/balance_sheet', $data);
-       
+
+        $this->render('reports/index', $data);
     }
 }

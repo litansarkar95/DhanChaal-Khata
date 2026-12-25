@@ -27,7 +27,7 @@ class Supplier_payments extends Admin_Controller
         $query_params = http_build_query(array_filter($filters, function ($v) {
             return $v !== '';
         }));
-        $base_action = site_url('supplier_payments') . ($query_params ? '?' . $query_params : '');
+        $base_action = site_url('parties/supplier_payments') . ($query_params ? '?' . $query_params : '');
 
         $this->pagination->initialize([
             'total_rows' => $total_rows,
@@ -68,10 +68,10 @@ class Supplier_payments extends Admin_Controller
         $id = $this->Supplier_payment_model->create_payment($this->_post_data());
         if ($id) {
             $this->session->set_flashdata('success', 'সাপ্লায়ার পেমেন্ট সংরক্ষণ ও লেজার আপডেট হয়েছে।');
-            redirect(base_url() . "supplier_payments", "refresh");
+            redirect(base_url() . "parties/supplier_payments", "refresh");
         } else {
             $this->session->set_flashdata('error', 'পেমেন্ট সংরক্ষণ করা যায়নি।');
-            redirect(base_url() . "supplier_payments/create", "refresh");
+            redirect(base_url() . "parties/supplier_payments/create", "refresh");
         }
     }
 
@@ -107,10 +107,10 @@ class Supplier_payments extends Admin_Controller
         $ok = $this->Supplier_payment_model->update_payment($id, $this->_post_data());
         if ($ok) {
             $this->session->set_flashdata('success', 'সাপ্লায়ার পেমেন্ট আপডেট ও ব্যালেন্স পুনরায় হিসাব হয়েছে।');
-            redirect(base_url() . "supplier_payments", "refresh");
+            redirect(base_url() . "parties/supplier_payments", "refresh");
         } else {
             $this->session->set_flashdata('error', 'পেমেন্ট আপডেট করা যায়নি।');
-            redirect('supplier_payments/edit/' . $id);
+            redirect('parties/supplier_payments/edit/' . $id);
         }
     }
 
@@ -121,7 +121,7 @@ class Supplier_payments extends Admin_Controller
             $ok ? 'success' : 'error',
             $ok ? 'পেমেন্ট ডিলিট ও ব্যালেন্স আপডেট হয়েছে।' : 'ডিলিট করা যায়নি।'
         );
-        redirect(base_url() . "supplier_payments", "refresh");
+        redirect(base_url() . "parties/supplier_payments", "refresh");
     }
 
     private function _form_dropdowns()

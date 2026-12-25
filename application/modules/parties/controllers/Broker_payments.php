@@ -27,7 +27,7 @@ class Broker_payments extends Admin_Controller
         $query_params = http_build_query(array_filter($filters, function ($v) {
             return $v !== '';
         }));
-        $base_action = site_url('broker_payments') . ($query_params ? '?' . $query_params : '');
+        $base_action = site_url('parties/broker_payments') . ($query_params ? '?' . $query_params : '');
 
         $this->pagination->initialize([
             'total_rows' => $total_rows,
@@ -68,10 +68,10 @@ class Broker_payments extends Admin_Controller
         $id = $this->Broker_payment_model->create_payment($this->_post_data());
         if ($id) {
             $this->session->set_flashdata('success', 'ব্রোকার পেমেন্ট সংরক্ষণ ও লেজার আপডেট হয়েছে।');
-            redirect(base_url() . "parties/broker_payments", "refresh");
+            redirect(base_url() . "parties/parties/broker_payments", "refresh");
         } else {
             $this->session->set_flashdata('error', 'ব্রোকার পেমেন্ট সংরক্ষণ করা যায়নি।');
-            redirect(base_url() . "parties/broker_payments/create", "refresh");
+            redirect(base_url() . "parties/parties/broker_payments/create", "refresh");
         }
     }
 

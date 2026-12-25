@@ -11,3 +11,6 @@ $route['login']           = 'auth/login';
 $route['logout']          = 'auth/logout';
 $route['change-password'] = 'auth/change_password';
 $route['admin']           = 'admin/dashboard';
+
+
+$route['parties/ledger/(:num)'] = 'reports/ledger_reports/party_statement/$1';

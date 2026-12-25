@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 25, 2026 at 07:00 AM
+-- Generation Time: Dec 25, 2026 at 08:20 PM
 -- Server version: 10.4.24-MariaDB
 -- PHP Version: 7.4.29
 
@@ -50,22 +50,60 @@ CREATE TABLE `audit_logs` (
 --
 
 INSERT INTO `audit_logs` (`id`, `user_id`, `credential_id`, `user_type`, `role_id`, `module_name`, `table_name`, `record_id`, `action_type`, `old_values`, `new_values`, `description`, `ip_address`, `user_agent`, `created_at`) VALUES
-(29, 1, 1, 'staff', 1, 'party', 'parties', '12', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"efsf\",\"phone\":\"35544543\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"\",\"opening_balance\":0,\"opening_balance_side\":\"Receivable\",\"current_balance\":0,\"current_balance_side\":\"Receivable\",\"is_active\":1,\"created_by\":1}', 'New party created: efsf', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:04:21'),
-(30, 1, 1, 'staff', 1, 'party', 'parties', '13', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"Md Hasa Ali\",\"phone\":\"017282522\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"555\",\"opening_balance\":5000,\"opening_balance_side\":\"Receivable\",\"current_balance\":5000,\"current_balance_side\":\"Receivable\",\"is_active\":1,\"created_by\":1}', 'New party created: Md Hasa Ali', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:06:07'),
-(31, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '11', 'INSERT', NULL, '{\"receipt_no\":\"CR-2612001\",\"receipt_date\":\"2026-12-25\",\"customer_id\":13,\"receive_account_id\":44,\"receipt_type\":\"Due\",\"amount\":500,\"narration\":\"5000\",\"created_by\":1}', 'Customer receipt created: CR-2612001 (500)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:06:35'),
-(32, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '11', 'UPDATE', '{\"id\":\"11\",\"receipt_no\":\"CR-2612001\",\"receipt_date\":\"2026-12-25\",\"customer_id\":\"13\",\"receive_account_id\":\"44\",\"receipt_type\":\"Due\",\"amount\":\"500.00\",\"narration\":\"5000\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 09:06:35\",\"updated_at\":null}', '{\"receipt_date\":\"2026-12-25\",\"customer_id\":13,\"receive_account_id\":44,\"receipt_type\":\"Due\",\"amount\":5000,\"narration\":\"5000\"}', 'Customer receipt updated: CR-2612001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:07:01'),
-(33, 1, 1, 'staff', 1, 'party', 'parties', '14', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"Auto  Mill\",\"phone\":\"0145455\",\"email\":null,\"party_type\":\"Supplier\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"\",\"opening_balance\":5000,\"opening_balance_side\":\"Payable\",\"current_balance\":5000,\"current_balance_side\":\"Payable\",\"is_active\":1,\"created_by\":1}', 'New party created: Auto  Mill', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:07:29'),
-(34, 1, 1, 'staff', 1, 'party', 'parties', '15', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"M\\/S Rice Mill\",\"phone\":\"08182625\",\"email\":null,\"party_type\":\"Both\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"dhaka\",\"opening_balance\":50,\"opening_balance_side\":\"Receivable\",\"current_balance\":50,\"current_balance_side\":\"Receivable\",\"is_active\":1,\"created_by\":1}', 'New party created: M/S Rice Mill', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:40:27'),
-(35, 1, 1, 'staff', 1, 'party', 'parties', '12', 'UPDATE', '{\"id\":\"12\",\"party_code\":null,\"party_name\":\"efsf\",\"phone\":\"35544543\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":\"0.00\",\"vat_reg_no\":null,\"nid_no\":null,\"tin_no\":null,\"business_name\":null,\"address\":\"\",\"city\":null,\"postal_code\":null,\"opening_balance\":\"0.00\",\"opening_balance_side\":\"Receivable\",\"current_balance\":\"0.00\",\"current_balance_side\":\"Receivable\",\"photo\":null,\"is_active\":\"1\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 09:04:21\",\"updated_at\":null}', '{\"party_name\":\"efsf\",\"phone\":\"35544543\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":\"0.00\",\"business_name\":null,\"is_active\":\"1\",\"address\":\"Tnagila\",\"opening_balance\":0,\"opening_balance_side\":\"Receivable\"}', 'Party updated: efsf', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:40:44'),
-(36, 1, 1, 'staff', 1, 'party', 'parties', '12', 'UPDATE', '{\"id\":\"12\",\"party_code\":null,\"party_name\":\"efsf\",\"phone\":\"35544543\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":\"0.00\",\"vat_reg_no\":null,\"nid_no\":null,\"tin_no\":null,\"business_name\":null,\"address\":\"Tnagila\",\"city\":null,\"postal_code\":null,\"opening_balance\":\"0.00\",\"opening_balance_side\":\"Receivable\",\"current_balance\":\"0.00\",\"current_balance_side\":\"Receivable\",\"photo\":null,\"is_active\":\"1\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 09:04:21\",\"updated_at\":\"2026-12-25 09:40:44\"}', '{\"party_name\":\"Ali Hasan\",\"phone\":\"35544543\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":\"0.00\",\"business_name\":null,\"is_active\":\"1\",\"address\":\"Tangail\",\"opening_balance\":0,\"opening_balance_side\":\"Receivable\"}', 'Party updated: Ali Hasan', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:40:57'),
-(37, 1, 1, 'staff', 1, 'party', 'parties', '16', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"Alahi traders এলাহি ট্রেডার্স\",\"phone\":\"22222222\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"\",\"opening_balance\":0,\"opening_balance_side\":\"Receivable\",\"current_balance\":0,\"current_balance_side\":\"Receivable\",\"is_active\":1,\"created_by\":1}', 'New party created: Alahi traders এলাহি ট্রেডার্স', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:42:58'),
-(38, 1, 1, 'staff', 1, 'party', 'parties', '17', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"তারেক tarek\",\"phone\":\"012345\",\"email\":null,\"party_type\":\"Broker\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"\",\"opening_balance\":300,\"opening_balance_side\":\"Payable\",\"current_balance\":300,\"current_balance_side\":\"Payable\",\"is_active\":1,\"created_by\":1}', 'New party created: তারেক tarek', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:44:18'),
-(39, 1, 1, 'staff', 1, 'party', 'parties', '17', 'DELETE', '[]', NULL, 'Party deleted: ', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 09:44:34'),
-(40, 1, 1, 'staff', 1, 'party', 'parties', '18', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"ALiM\",\"phone\":\"0444\",\"email\":null,\"party_type\":\"Supplier\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"\",\"opening_balance\":0,\"opening_balance_side\":\"Payable\",\"current_balance\":0,\"current_balance_side\":\"Payable\",\"is_active\":1,\"created_by\":1}', 'New party created: ALiM', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 10:49:58'),
-(41, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '12', 'INSERT', NULL, '{\"receipt_no\":\"CR-2612002\",\"receipt_date\":\"2026-12-25\",\"customer_id\":12,\"receive_account_id\":44,\"receipt_type\":\"Advance\",\"amount\":6000,\"narration\":\"\",\"created_by\":1}', 'Customer receipt created: CR-2612002 (6000)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 10:52:17'),
-(42, 1, 1, 'staff', 1, 'supplier_payment', 'supplier_payments', '1', 'INSERT', NULL, '{\"payment_no\":\"SP-2612001\",\"payment_date\":\"2026-12-25\",\"supplier_id\":14,\"pay_account_id\":47,\"payment_type\":\"Advance\",\"amount\":55,\"narration\":\"\",\"created_by\":1}', 'Supplier payment created: SP-2612001 (55)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 11:14:09'),
-(43, 1, 1, 'staff', 1, 'party', 'parties', '19', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"Mmam\",\"phone\":\"1111\",\"email\":null,\"party_type\":\"Broker\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"\",\"opening_balance\":0,\"opening_balance_side\":\"Receivable\",\"current_balance\":0,\"current_balance_side\":\"Receivable\",\"is_active\":1,\"created_by\":1}', 'New party created: Mmam', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 11:24:21'),
-(44, 1, 1, 'staff', 1, 'broker_payment', 'broker_payments', '1', 'INSERT', NULL, '{\"payment_no\":\"BP-2612001\",\"payment_date\":\"2026-12-25\",\"broker_id\":19,\"pay_account_id\":47,\"payment_type\":\"Advance\",\"amount\":40,\"narration\":\"6\",\"created_by\":1}', 'Broker payment created: BP-2612001 (40)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 11:24:37');
+(45, 1, 1, 'staff', 1, 'party', 'parties', '20', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"Md lItan\",\"phone\":\"3333\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"\",\"opening_balance\":5000,\"opening_balance_side\":\"Receivable\",\"current_balance\":5000,\"current_balance_side\":\"Receivable\",\"is_active\":1,\"created_by\":1}', 'New party created: Md lItan', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 20:30:53'),
+(46, 1, 1, 'staff', 1, 'party', 'parties', '21', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"hasan\",\"phone\":\"555\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"\",\"opening_balance\":0,\"opening_balance_side\":\"Receivable\",\"current_balance\":0,\"current_balance_side\":\"Receivable\",\"is_active\":1,\"created_by\":1}', 'New party created: hasan', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 20:31:03'),
+(47, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '13', 'INSERT', NULL, '{\"receipt_no\":\"CR-2612001\",\"receipt_date\":\"2026-12-25\",\"customer_id\":21,\"receive_account_id\":47,\"receipt_type\":\"Advance\",\"amount\":500,\"narration\":\"\",\"created_by\":1}', 'Customer receipt created: CR-2612001 (500)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 20:31:28'),
+(48, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '14', 'INSERT', NULL, '{\"receipt_no\":\"CR-2612002\",\"receipt_date\":\"2026-12-25\",\"customer_id\":20,\"receive_account_id\":49,\"receipt_type\":\"Due\",\"amount\":100,\"narration\":\"\",\"created_by\":1}', 'Customer receipt created: CR-2612002 (100)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 20:31:46'),
+(49, 1, 1, 'staff', 1, 'party', 'parties', '22', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"M\\/S Rice mIll\",\"phone\":\"4444\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"\",\"opening_balance\":0,\"opening_balance_side\":\"Payable\",\"current_balance\":0,\"current_balance_side\":\"Payable\",\"is_active\":1,\"created_by\":1}', 'New party created: M/S Rice mIll', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 20:55:34'),
+(50, 1, 1, 'staff', 1, 'party', 'parties', '22', 'UPDATE', '{\"id\":\"22\",\"party_code\":null,\"party_name\":\"M\\/S Rice mIll\",\"phone\":\"4444\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":\"0.00\",\"vat_reg_no\":null,\"nid_no\":null,\"tin_no\":null,\"business_name\":null,\"address\":\"\",\"city\":null,\"postal_code\":null,\"opening_balance\":\"0.00\",\"opening_balance_side\":\"Payable\",\"current_balance\":\"0.00\",\"current_balance_side\":\"Receivable\",\"photo\":null,\"is_active\":\"1\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 20:55:34\",\"updated_at\":\"2026-12-25 20:55:34\"}', '{\"party_name\":\"M\\/S Rice mIll\",\"phone\":\"4444\",\"email\":null,\"party_type\":\"Supplier\",\"commission_type\":\"Per_Bag\",\"commission_rate\":\"0.00\",\"business_name\":null,\"is_active\":\"1\",\"address\":\"\",\"opening_balance\":0,\"opening_balance_side\":\"Payable\"}', 'Party updated: M/S Rice mIll', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 20:55:56'),
+(51, 1, 1, 'staff', 1, 'supplier_payment', 'supplier_payments', '2', 'INSERT', NULL, '{\"payment_no\":\"SP-2612001\",\"payment_date\":\"2026-12-25\",\"supplier_id\":22,\"pay_account_id\":44,\"payment_type\":\"Advance\",\"amount\":6000,\"narration\":\"\",\"created_by\":1}', 'Supplier payment created: SP-2612001 (6000)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 20:56:08'),
+(52, 1, 1, 'staff', 1, 'party', 'parties', '23', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"Test Customr\",\"phone\":\"0181444\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"test\",\"opening_balance\":500,\"opening_balance_side\":\"Receivable\",\"current_balance\":500,\"current_balance_side\":\"Receivable\",\"is_active\":1,\"created_by\":1}', 'New party created: Test Customr', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 21:25:28'),
+(53, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '15', 'INSERT', NULL, '{\"receipt_no\":\"CR-2612003\",\"receipt_date\":\"2026-12-25\",\"customer_id\":23,\"receive_account_id\":44,\"receipt_type\":\"Due\",\"amount\":300,\"narration\":\"555\",\"created_by\":1}', 'Customer receipt created: CR-2612003 (300)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 21:26:08'),
+(54, 1, 1, 'staff', 1, 'party', 'parties', '23', 'UPDATE', '{\"id\":\"23\",\"party_code\":null,\"party_name\":\"Test Customr\",\"phone\":\"0181444\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":\"0.00\",\"vat_reg_no\":null,\"nid_no\":null,\"tin_no\":null,\"business_name\":null,\"address\":\"test\",\"city\":null,\"postal_code\":null,\"opening_balance\":\"500.00\",\"opening_balance_side\":\"Receivable\",\"current_balance\":\"200.00\",\"current_balance_side\":\"Receivable\",\"photo\":null,\"is_active\":\"1\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 21:25:28\",\"updated_at\":\"2026-12-25 21:26:08\"}', '{\"party_name\":\"Test Customr\",\"phone\":\"0181444\",\"email\":null,\"party_type\":\"Customer\",\"commission_type\":\"Per_Bag\",\"commission_rate\":\"0.00\",\"business_name\":null,\"is_active\":\"1\",\"address\":\"test\",\"opening_balance\":1500,\"opening_balance_side\":\"Receivable\"}', 'Party updated: Test Customr', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 21:26:40'),
+(55, 1, 1, 'staff', 1, 'supplier_payment', 'supplier_payments', '2', 'UPDATE', '{\"id\":\"2\",\"payment_no\":\"SP-2612001\",\"payment_date\":\"2026-12-25\",\"supplier_id\":\"22\",\"pay_account_id\":\"44\",\"payment_type\":\"Advance\",\"amount\":\"6000.00\",\"narration\":\"\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 20:56:08\",\"updated_at\":null}', '{\"payment_date\":\"2026-12-25\",\"supplier_id\":22,\"pay_account_id\":44,\"payment_type\":\"Advance\",\"amount\":5000,\"narration\":\"teee\"}', 'Supplier payment updated: SP-2612001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 22:24:47'),
+(56, 1, 1, 'staff', 1, 'supplier_payment', 'supplier_payments', '2', 'DELETE', '{\"id\":\"2\",\"payment_no\":\"SP-2612001\",\"payment_date\":\"2026-12-25\",\"supplier_id\":\"22\",\"pay_account_id\":\"44\",\"payment_type\":\"Advance\",\"amount\":\"5000.00\",\"narration\":\"teee\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 20:56:08\",\"updated_at\":\"2026-12-25 22:24:47\"}', NULL, 'Supplier payment deleted: SP-2612001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 22:24:58'),
+(57, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '15', 'UPDATE', '{\"id\":\"15\",\"receipt_no\":\"CR-2612003\",\"receipt_date\":\"2026-12-25\",\"customer_id\":\"23\",\"receive_account_id\":\"44\",\"receipt_type\":\"Due\",\"amount\":\"300.00\",\"narration\":\"555\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 21:26:08\",\"updated_at\":null}', '{\"receipt_date\":\"2026-12-25\",\"customer_id\":23,\"receive_account_id\":44,\"receipt_type\":\"Due\",\"amount\":300,\"narration\":\"555\"}', 'Customer receipt updated: CR-2612003', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 22:25:30'),
+(58, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '15', 'DELETE', '{\"id\":\"15\",\"receipt_no\":\"CR-2612003\",\"receipt_date\":\"2026-12-25\",\"customer_id\":\"23\",\"receive_account_id\":\"44\",\"receipt_type\":\"Due\",\"amount\":\"300.00\",\"narration\":\"555\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 21:26:08\",\"updated_at\":null}', NULL, 'Customer receipt deleted: CR-2612003', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 22:25:33'),
+(59, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '13', 'DELETE', '{\"id\":\"13\",\"receipt_no\":\"CR-2612001\",\"receipt_date\":\"2026-12-25\",\"customer_id\":\"21\",\"receive_account_id\":\"47\",\"receipt_type\":\"Advance\",\"amount\":\"500.00\",\"narration\":\"\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 20:31:28\",\"updated_at\":null}', NULL, 'Customer receipt deleted: CR-2612001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 22:25:35'),
+(60, 1, 1, 'staff', 1, 'customer_receipt', 'customer_receipts', '14', 'DELETE', '{\"id\":\"14\",\"receipt_no\":\"CR-2612002\",\"receipt_date\":\"2026-12-25\",\"customer_id\":\"20\",\"receive_account_id\":\"49\",\"receipt_type\":\"Due\",\"amount\":\"100.00\",\"narration\":\"\",\"created_by\":\"1\",\"created_at\":\"2026-12-25 20:31:46\",\"updated_at\":null}', NULL, 'Customer receipt deleted: CR-2612002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 22:25:37'),
+(61, 1, 1, 'staff', 1, 'product', 'products', '1', 'INSERT', NULL, '{\"product_code\":null,\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_id\":1,\"default_purchase_price\":0,\"default_sale_price\":0,\"description\":null,\"is_active\":1}', 'New product created: অনজন কাটারি onjon katari', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 22:53:26'),
+(62, 1, 1, 'staff', 1, 'product', 'products', '1', 'UPDATE', '{\"id\":\"1\",\"product_code\":null,\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_id\":\"1\",\"default_purchase_price\":\"0.00\",\"default_sale_price\":\"0.00\",\"description\":null,\"is_active\":\"1\",\"created_at\":\"2026-12-25 22:53:26\",\"updated_at\":null}', '{\"product_code\":null,\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_id\":1,\"default_purchase_price\":500,\"default_sale_price\":700,\"description\":null,\"is_active\":1}', 'Product updated: অনজন কাটারি onjon katari', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 22:53:59'),
+(63, 1, 1, 'staff', 1, 'party', 'parties', '24', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"44\",\"phone\":\"4\",\"email\":null,\"party_type\":\"Supplier\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":\"4\",\"opening_balance\":0,\"opening_balance_side\":\"Payable\",\"current_balance\":0,\"current_balance_side\":\"Payable\",\"is_active\":1,\"created_by\":1}', 'New party created: 44', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 23:53:50'),
+(64, 1, 1, 'staff', 1, 'purchase', 'purchases', '2', 'INSERT', NULL, '{\"purchase_date\":\"2026-12-25\",\"invoice_no\":\"2612001\",\"warehouse_id\":1,\"supplier_id\":24,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":4,\"items_subtotal\":2000,\"transport_charge\":0,\"labor_charge\":44,\"adjustment_amount\":4,\"net_total\":2004,\"paid_amount\":4,\"payment_account_id\":44,\"narration\":null,\"created_by\":1}', 'Purchase created: 2612001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-25 23:58:33'),
+(65, 1, 1, 'staff', 1, 'purchase', 'purchases', '3', 'INSERT', NULL, '{\"purchase_date\":\"2026-12-25\",\"invoice_no\":\"2612002\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"By Truck\",\"vehicle_no\":\"ee\",\"gate_pass_no\":\"4rrr\",\"total_bags\":4,\"items_subtotal\":2000,\"transport_charge\":4,\"labor_charge\":44,\"adjustment_amount\":-4,\"net_total\":1996,\"paid_amount\":5,\"payment_account_id\":46,\"narration\":\"555\",\"created_by\":1}', 'Purchase created: 2612002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:00:02'),
+(66, 1, 1, 'staff', 1, 'purchase', 'purchases', '4', 'INSERT', NULL, '{\"master\":{\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612003\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"Self\",\"vehicle_no\":null,\"gate_pass_no\":\"5\",\"total_bags\":4,\"items_subtotal\":2000,\"transport_charge\":4,\"labor_charge\":5,\"adjustment_amount\":0,\"net_total\":2000,\"paid_amount\":5,\"payment_account_id\":46,\"narration\":\"555\",\"created_by\":1},\"details\":[{\"product_id\":1,\"warehouse_id\":1,\"supplier_id\":22,\"unit_id\":1,\"bags\":4,\"price_per_bag\":500,\"line_total\":2000}]}', 'Purchase created: 2612003', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:09:35'),
+(67, 1, 1, 'staff', 1, 'purchase', 'purchases', '5', 'INSERT', NULL, '{\"master\":{\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612004\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"By Truck\",\"vehicle_no\":\"444\",\"gate_pass_no\":\"444\",\"total_bags\":5,\"items_subtotal\":2500,\"transport_charge\":56,\"labor_charge\":555,\"adjustment_amount\":0,\"net_total\":2500,\"paid_amount\":0,\"payment_account_id\":null,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"warehouse_id\":1,\"supplier_id\":22,\"unit_id\":1,\"bags\":5,\"price_per_bag\":500,\"line_total\":2500}]}', 'Purchase created: 2612004', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:16:34'),
+(68, 1, 1, 'staff', 1, 'purchase', 'purchases', '5', 'UPDATE', '{\"master\":{\"id\":\"5\",\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612004\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"transport_mode\":\"By Truck\",\"vehicle_no\":\"444\",\"gate_pass_no\":\"444\",\"total_bags\":\"5.00\",\"items_subtotal\":\"2500.00\",\"transport_charge\":\"56.00\",\"labor_charge\":\"555.00\",\"adjustment_amount\":\"0.00\",\"net_total\":\"2500.00\",\"paid_amount\":\"0.00\",\"payment_account_id\":null,\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:16:34\",\"updated_at\":null,\"supplier_name\":\"M\\/S Rice mIll\",\"supplier_phone\":\"4444\",\"supplier_address\":\"\",\"warehouse_name\":\"Inventory\"},\"details\":[{\"id\":\"5\",\"purchase_id\":\"5\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"5.00\",\"price_per_bag\":\"500.00\",\"line_total\":\"2500.00\",\"created_at\":\"2026-12-26 00:16:34\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', '{\"master\":{\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612004\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"By Truck\",\"vehicle_no\":\"444\",\"gate_pass_no\":\"444\",\"total_bags\":15,\"items_subtotal\":7500,\"transport_charge\":56,\"labor_charge\":555,\"adjustment_amount\":0,\"net_total\":7500,\"paid_amount\":0,\"payment_account_id\":null,\"narration\":\"e\",\"created_by\":1},\"details\":[{\"product_id\":1,\"warehouse_id\":1,\"supplier_id\":22,\"unit_id\":1,\"bags\":15,\"price_per_bag\":500,\"line_total\":7500}]}', 'Purchase updated: 2612004', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:22:15'),
+(69, 1, 1, 'staff', 1, 'purchase', 'purchases', '5', 'DELETE', '{\"master\":{\"id\":\"5\",\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612004\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"transport_mode\":\"By Truck\",\"vehicle_no\":\"444\",\"gate_pass_no\":\"444\",\"total_bags\":\"15.00\",\"items_subtotal\":\"7500.00\",\"transport_charge\":\"56.00\",\"labor_charge\":\"555.00\",\"adjustment_amount\":\"0.00\",\"net_total\":\"7500.00\",\"paid_amount\":\"0.00\",\"payment_account_id\":null,\"narration\":\"e\",\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:16:34\",\"updated_at\":\"2026-12-26 00:22:15\",\"supplier_name\":\"M\\/S Rice mIll\",\"supplier_phone\":\"4444\",\"supplier_address\":\"\",\"warehouse_name\":\"Inventory\"},\"details\":[{\"id\":\"6\",\"purchase_id\":\"5\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"15.00\",\"price_per_bag\":\"500.00\",\"line_total\":\"7500.00\",\"created_at\":\"2026-12-26 00:22:15\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Purchase deleted: 2612004', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:26:56'),
+(70, 1, 1, 'staff', 1, 'purchase', 'purchases', '4', 'DELETE', '{\"master\":{\"id\":\"4\",\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612003\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"transport_mode\":\"Self\",\"vehicle_no\":null,\"gate_pass_no\":\"5\",\"total_bags\":\"4.00\",\"items_subtotal\":\"2000.00\",\"transport_charge\":\"4.00\",\"labor_charge\":\"5.00\",\"adjustment_amount\":\"0.00\",\"net_total\":\"2000.00\",\"paid_amount\":\"5.00\",\"payment_account_id\":\"46\",\"narration\":\"555\",\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:09:35\",\"updated_at\":null,\"supplier_name\":\"M\\/S Rice mIll\",\"supplier_phone\":\"4444\",\"supplier_address\":\"\",\"warehouse_name\":\"Inventory\"},\"details\":[{\"id\":\"4\",\"purchase_id\":\"4\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"4.00\",\"price_per_bag\":\"500.00\",\"line_total\":\"2000.00\",\"created_at\":\"2026-12-26 00:09:35\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Purchase deleted: 2612003', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:27:06'),
+(71, 1, 1, 'staff', 1, 'purchase', 'purchases', '3', 'DELETE', '{\"master\":{\"id\":\"3\",\"purchase_date\":\"2026-12-25\",\"invoice_no\":\"2612002\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"transport_mode\":\"By Truck\",\"vehicle_no\":\"ee\",\"gate_pass_no\":\"4rrr\",\"total_bags\":\"4.00\",\"items_subtotal\":\"2000.00\",\"transport_charge\":\"4.00\",\"labor_charge\":\"44.00\",\"adjustment_amount\":\"-4.00\",\"net_total\":\"1996.00\",\"paid_amount\":\"5.00\",\"payment_account_id\":\"46\",\"narration\":\"555\",\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:00:02\",\"updated_at\":null,\"supplier_name\":\"M\\/S Rice mIll\",\"supplier_phone\":\"4444\",\"supplier_address\":\"\",\"warehouse_name\":\"Inventory\"},\"details\":[{\"id\":\"3\",\"purchase_id\":\"3\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"4.00\",\"price_per_bag\":\"500.00\",\"line_total\":\"2000.00\",\"created_at\":\"2026-12-26 00:00:02\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Purchase deleted: 2612002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:27:08'),
+(72, 1, 1, 'staff', 1, 'purchase', 'purchases', '2', 'DELETE', '{\"master\":{\"id\":\"2\",\"purchase_date\":\"2026-12-25\",\"invoice_no\":\"2612001\",\"warehouse_id\":\"1\",\"supplier_id\":\"24\",\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":\"4.00\",\"items_subtotal\":\"2000.00\",\"transport_charge\":\"0.00\",\"labor_charge\":\"44.00\",\"adjustment_amount\":\"4.00\",\"net_total\":\"2004.00\",\"paid_amount\":\"4.00\",\"payment_account_id\":\"44\",\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-25 23:58:33\",\"updated_at\":null,\"supplier_name\":\"44\",\"supplier_phone\":\"4\",\"supplier_address\":\"4\",\"warehouse_name\":\"Inventory\"},\"details\":[{\"id\":\"2\",\"purchase_id\":\"2\",\"warehouse_id\":\"1\",\"supplier_id\":\"24\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"4.00\",\"price_per_bag\":\"500.00\",\"line_total\":\"2000.00\",\"created_at\":\"2026-12-25 23:58:33\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Purchase deleted: 2612001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:27:10'),
+(73, 1, 1, 'staff', 1, 'purchase', 'purchases', '6', 'INSERT', NULL, '{\"master\":{\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612001\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":1,\"items_subtotal\":500,\"transport_charge\":0,\"labor_charge\":0,\"adjustment_amount\":0,\"net_total\":500,\"paid_amount\":0,\"payment_account_id\":null,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"warehouse_id\":1,\"supplier_id\":22,\"unit_id\":1,\"bags\":1,\"price_per_bag\":500,\"line_total\":500}]}', 'Purchase created: 2612001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:28:03'),
+(74, 1, 1, 'staff', 1, 'purchase', 'purchases', '7', 'INSERT', NULL, '{\"master\":{\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612002\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":2,\"items_subtotal\":2600,\"transport_charge\":0,\"labor_charge\":0,\"adjustment_amount\":0,\"net_total\":2600,\"paid_amount\":0,\"payment_account_id\":null,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"warehouse_id\":1,\"supplier_id\":22,\"unit_id\":1,\"bags\":2,\"price_per_bag\":1300,\"line_total\":2600}]}', 'Purchase created: 2612002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:28:24'),
+(75, 1, 1, 'staff', 1, 'purchase', 'purchases', '7', 'UPDATE', '{\"master\":{\"id\":\"7\",\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612002\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":\"2.00\",\"items_subtotal\":\"2600.00\",\"transport_charge\":\"0.00\",\"labor_charge\":\"0.00\",\"adjustment_amount\":\"0.00\",\"net_total\":\"2600.00\",\"paid_amount\":\"0.00\",\"payment_account_id\":null,\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:28:24\",\"updated_at\":null,\"supplier_name\":\"M\\/S Rice mIll\",\"supplier_phone\":\"4444\",\"supplier_address\":\"\",\"warehouse_name\":\"Inventory\"},\"details\":[{\"id\":\"8\",\"purchase_id\":\"7\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"2.00\",\"price_per_bag\":\"1300.00\",\"line_total\":\"2600.00\",\"created_at\":\"2026-12-26 00:28:24\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', '{\"master\":{\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612002\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":2,\"items_subtotal\":1300,\"transport_charge\":0,\"labor_charge\":0,\"adjustment_amount\":0,\"net_total\":1300,\"paid_amount\":0,\"payment_account_id\":null,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"warehouse_id\":1,\"supplier_id\":22,\"unit_id\":1,\"bags\":2,\"price_per_bag\":650,\"line_total\":1300}]}', 'Purchase updated: 2612002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:28:55'),
+(76, 1, 1, 'staff', 1, 'purchase', 'purchases', '8', 'INSERT', NULL, '{\"master\":{\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612003\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":1,\"items_subtotal\":500,\"transport_charge\":0,\"labor_charge\":0,\"adjustment_amount\":0,\"net_total\":500,\"paid_amount\":0,\"payment_account_id\":null,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"warehouse_id\":1,\"supplier_id\":22,\"unit_id\":2,\"bags\":1,\"price_per_bag\":500,\"line_total\":500}]}', 'Purchase created: 2612003', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:31:05'),
+(77, 1, 1, 'staff', 1, 'purchase', 'purchases', '8', 'DELETE', '{\"master\":{\"id\":\"8\",\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612003\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":\"1.00\",\"items_subtotal\":\"500.00\",\"transport_charge\":\"0.00\",\"labor_charge\":\"0.00\",\"adjustment_amount\":\"0.00\",\"net_total\":\"500.00\",\"paid_amount\":\"0.00\",\"payment_account_id\":null,\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:31:05\",\"updated_at\":null,\"supplier_name\":\"M\\/S Rice mIll\",\"supplier_phone\":\"4444\",\"supplier_address\":\"\",\"warehouse_name\":\"Inventory\"},\"details\":[{\"id\":\"10\",\"purchase_id\":\"8\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"product_id\":\"1\",\"unit_id\":\"2\",\"bags\":\"1.00\",\"price_per_bag\":\"500.00\",\"line_total\":\"500.00\",\"created_at\":\"2026-12-26 00:31:05\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"৫০ কেজি বস্তা\"}]}', NULL, 'Purchase deleted: 2612003', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:32:31'),
+(78, 1, 1, 'staff', 1, 'purchase', 'purchases', '7', 'DELETE', '{\"master\":{\"id\":\"7\",\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612002\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":\"2.00\",\"items_subtotal\":\"1300.00\",\"transport_charge\":\"0.00\",\"labor_charge\":\"0.00\",\"adjustment_amount\":\"0.00\",\"net_total\":\"1300.00\",\"paid_amount\":\"0.00\",\"payment_account_id\":null,\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:28:24\",\"updated_at\":\"2026-12-26 00:28:55\",\"supplier_name\":\"M\\/S Rice mIll\",\"supplier_phone\":\"4444\",\"supplier_address\":\"\",\"warehouse_name\":\"Inventory\"},\"details\":[{\"id\":\"9\",\"purchase_id\":\"7\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"2.00\",\"price_per_bag\":\"650.00\",\"line_total\":\"1300.00\",\"created_at\":\"2026-12-26 00:28:55\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Purchase deleted: 2612002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:33:34'),
+(79, 1, 1, 'staff', 1, 'purchase', 'purchases', '6', 'DELETE', '{\"master\":{\"id\":\"6\",\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612001\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":\"1.00\",\"items_subtotal\":\"500.00\",\"transport_charge\":\"0.00\",\"labor_charge\":\"0.00\",\"adjustment_amount\":\"0.00\",\"net_total\":\"500.00\",\"paid_amount\":\"0.00\",\"payment_account_id\":null,\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:28:03\",\"updated_at\":null,\"supplier_name\":\"M\\/S Rice mIll\",\"supplier_phone\":\"4444\",\"supplier_address\":\"\",\"warehouse_name\":\"Inventory\"},\"details\":[{\"id\":\"7\",\"purchase_id\":\"6\",\"warehouse_id\":\"1\",\"supplier_id\":\"22\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"1.00\",\"price_per_bag\":\"500.00\",\"line_total\":\"500.00\",\"created_at\":\"2026-12-26 00:28:03\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Purchase deleted: 2612001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:33:36'),
+(80, 1, 1, 'staff', 1, 'purchase', 'purchases', '9', 'INSERT', NULL, '{\"master\":{\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612001\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"total_bags\":1,\"items_subtotal\":500,\"transport_charge\":0,\"labor_charge\":0,\"adjustment_amount\":0,\"net_total\":500,\"paid_amount\":0,\"payment_account_id\":null,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"warehouse_id\":1,\"supplier_id\":22,\"unit_id\":1,\"bags\":1,\"price_per_bag\":500,\"line_total\":500}]}', 'Purchase created: 2612001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:33:55'),
+(81, 1, 1, 'staff', 1, 'purchase', 'purchases', '10', 'INSERT', NULL, '{\"master\":{\"purchase_date\":\"2026-12-26\",\"invoice_no\":\"2612002\",\"warehouse_id\":1,\"supplier_id\":22,\"transport_mode\":\"By Truck\",\"vehicle_no\":\"22\",\"gate_pass_no\":\"2\",\"total_bags\":2,\"items_subtotal\":1300,\"transport_charge\":0,\"labor_charge\":0,\"adjustment_amount\":0,\"net_total\":1300,\"paid_amount\":0,\"payment_account_id\":null,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"warehouse_id\":1,\"supplier_id\":22,\"unit_id\":1,\"bags\":2,\"price_per_bag\":650,\"line_total\":1300}]}', 'Purchase created: 2612002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:34:13'),
+(82, 1, 1, 'staff', 1, 'sales', 'sales', '1', 'INSERT', NULL, '{\"master\":{\"invoice_no\":\"SAL-0001\",\"sale_date\":\"2026-12-26\",\"customer_id\":23,\"broker_id\":null,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":20,\"transport_charge\":4,\"labor_charge\":8,\"adjustment_amount\":0,\"broker_rate\":0,\"broker_commission\":0,\"net_total\":32,\"received_amount\":0,\"due_before_sale\":0,\"payment_account_id\":null,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":2,\"price_per_bag\":10,\"cost_per_bag\":0,\"labor_per_bag\":4,\"total_labor\":8,\"line_total\":20,\"profit_loss\":0}]}', 'Sale created: SAL-0001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:54:22'),
+(83, 1, 1, 'staff', 1, 'sales', 'sales', '2', 'INSERT', NULL, '{\"master\":{\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":20,\"broker_id\":null,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":2,\"transport_charge\":34,\"labor_charge\":3,\"adjustment_amount\":-4,\"broker_rate\":0,\"broker_commission\":0,\"net_total\":35,\"received_amount\":4,\"due_before_sale\":0,\"payment_account_id\":46,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":1,\"price_per_bag\":2,\"cost_per_bag\":0,\"labor_per_bag\":3,\"total_labor\":3,\"line_total\":2,\"profit_loss\":0}]}', 'Sale created: SAL-0002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 00:59:16'),
+(84, 1, 1, 'staff', 1, 'sales', 'sales', '2', 'DELETE', '{\"master\":{\"id\":\"2\",\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":\"20\",\"broker_id\":null,\"warehouse_id\":\"1\",\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":\"2.00\",\"transport_charge\":\"34.00\",\"labor_charge\":\"3.00\",\"adjustment_amount\":\"-4.00\",\"broker_rate\":\"0.00\",\"broker_commission\":\"0.00\",\"net_total\":\"35.00\",\"received_amount\":\"4.00\",\"due_before_sale\":\"0.00\",\"payment_account_id\":\"46\",\"show_balance_on_print\":\"0\",\"show_due_on_print\":\"1\",\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:59:16\",\"updated_at\":null,\"customer_name\":\"Md lItan\",\"customer_phone\":\"3333\",\"customer_address\":\"\",\"broker_name\":null,\"warehouse_name\":\"Inventory\",\"total_bags\":\"1.00\",\"item_count\":\"1\"},\"details\":[{\"id\":\"2\",\"sale_id\":\"2\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"1.00\",\"price_per_bag\":\"2.00\",\"cost_per_bag\":\"600.00\",\"labor_per_bag\":\"3.00\",\"total_labor\":\"3.00\",\"line_total\":\"2.00\",\"profit_loss\":\"-598.00\",\"created_at\":\"2026-12-26 00:59:16\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Sale deleted: SAL-0002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:01:27'),
+(85, 1, 1, 'staff', 1, 'sales', 'sales', '1', 'DELETE', '{\"master\":{\"id\":\"1\",\"invoice_no\":\"SAL-0001\",\"sale_date\":\"2026-12-26\",\"customer_id\":\"23\",\"broker_id\":null,\"warehouse_id\":\"1\",\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":\"20.00\",\"transport_charge\":\"4.00\",\"labor_charge\":\"8.00\",\"adjustment_amount\":\"0.00\",\"broker_rate\":\"0.00\",\"broker_commission\":\"0.00\",\"net_total\":\"32.00\",\"received_amount\":\"0.00\",\"due_before_sale\":\"0.00\",\"payment_account_id\":null,\"show_balance_on_print\":\"0\",\"show_due_on_print\":\"1\",\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 00:54:22\",\"updated_at\":null,\"customer_name\":\"Test Customr\",\"customer_phone\":\"0181444\",\"customer_address\":\"test\",\"broker_name\":null,\"warehouse_name\":\"Inventory\",\"total_bags\":\"2.00\",\"item_count\":\"1\"},\"details\":[{\"id\":\"1\",\"sale_id\":\"1\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"2.00\",\"price_per_bag\":\"10.00\",\"cost_per_bag\":\"600.00\",\"labor_per_bag\":\"4.00\",\"total_labor\":\"8.00\",\"line_total\":\"20.00\",\"profit_loss\":\"-1180.00\",\"created_at\":\"2026-12-26 00:54:22\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Sale deleted: SAL-0001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:01:33'),
+(86, 1, 1, 'staff', 1, 'sales', 'sales', '3', 'INSERT', NULL, '{\"master\":{\"invoice_no\":\"SAL-0001\",\"sale_date\":\"2026-12-26\",\"customer_id\":20,\"broker_id\":null,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":56,\"transport_charge\":67,\"labor_charge\":6,\"adjustment_amount\":0,\"broker_rate\":0,\"broker_commission\":0,\"net_total\":129,\"received_amount\":0,\"due_before_sale\":0,\"payment_account_id\":null,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":1,\"price_per_bag\":56,\"cost_per_bag\":0,\"labor_per_bag\":6,\"total_labor\":6,\"line_total\":56,\"profit_loss\":0}]}', 'Sale created: SAL-0001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:03:09'),
+(87, 1, 1, 'staff', 1, 'sales', 'sales', '3', 'DELETE', '{\"master\":{\"id\":\"3\",\"invoice_no\":\"SAL-0001\",\"sale_date\":\"2026-12-26\",\"customer_id\":\"20\",\"broker_id\":null,\"warehouse_id\":\"1\",\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":\"56.00\",\"transport_charge\":\"67.00\",\"labor_charge\":\"6.00\",\"adjustment_amount\":\"0.00\",\"broker_rate\":\"0.00\",\"broker_commission\":\"0.00\",\"net_total\":\"129.00\",\"received_amount\":\"0.00\",\"due_before_sale\":\"0.00\",\"payment_account_id\":null,\"show_balance_on_print\":\"0\",\"show_due_on_print\":\"1\",\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 01:03:09\",\"updated_at\":null,\"customer_name\":\"Md lItan\",\"customer_phone\":\"3333\",\"customer_address\":\"\",\"broker_name\":null,\"warehouse_name\":\"Inventory\",\"total_bags\":\"1.00\",\"item_count\":\"1\"},\"details\":[{\"id\":\"3\",\"sale_id\":\"3\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"1.00\",\"price_per_bag\":\"56.00\",\"cost_per_bag\":\"600.00\",\"labor_per_bag\":\"6.00\",\"total_labor\":\"6.00\",\"line_total\":\"56.00\",\"profit_loss\":\"-544.00\",\"created_at\":\"2026-12-26 01:03:09\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Sale deleted: SAL-0001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:05:20'),
+(88, 1, 1, 'staff', 1, 'sales', 'sales', '4', 'INSERT', NULL, '{\"master\":{\"invoice_no\":\"SAL-0001\",\"sale_date\":\"2026-12-26\",\"customer_id\":20,\"broker_id\":null,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":\"44\",\"gate_pass_no\":null,\"items_subtotal\":8,\"transport_charge\":45,\"labor_charge\":8,\"adjustment_amount\":0,\"broker_rate\":0,\"broker_commission\":0,\"net_total\":61,\"received_amount\":0,\"due_before_sale\":0,\"payment_account_id\":null,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":2,\"price_per_bag\":4,\"cost_per_bag\":0,\"labor_per_bag\":4,\"total_labor\":8,\"line_total\":8,\"profit_loss\":0}]}', 'Sale created: SAL-0001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:05:38'),
+(89, 1, 1, 'staff', 1, 'sales', 'sales', '4', 'DELETE', '{\"master\":{\"id\":\"4\",\"invoice_no\":\"SAL-0001\",\"sale_date\":\"2026-12-26\",\"customer_id\":\"20\",\"broker_id\":null,\"warehouse_id\":\"1\",\"transport_mode\":\"By Truck\",\"vehicle_no\":\"44\",\"gate_pass_no\":null,\"items_subtotal\":\"8.00\",\"transport_charge\":\"45.00\",\"labor_charge\":\"8.00\",\"adjustment_amount\":\"0.00\",\"broker_rate\":\"0.00\",\"broker_commission\":\"0.00\",\"net_total\":\"61.00\",\"received_amount\":\"0.00\",\"due_before_sale\":\"0.00\",\"payment_account_id\":null,\"show_balance_on_print\":\"0\",\"show_due_on_print\":\"1\",\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 01:05:38\",\"updated_at\":null,\"customer_name\":\"Md lItan\",\"customer_phone\":\"3333\",\"customer_address\":\"\",\"broker_name\":null,\"warehouse_name\":\"Inventory\",\"total_bags\":\"2.00\",\"item_count\":\"1\"},\"details\":[{\"id\":\"4\",\"sale_id\":\"4\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"2.00\",\"price_per_bag\":\"4.00\",\"cost_per_bag\":\"600.00\",\"labor_per_bag\":\"4.00\",\"total_labor\":\"8.00\",\"line_total\":\"8.00\",\"profit_loss\":\"-1192.00\",\"created_at\":\"2026-12-26 01:05:38\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Sale deleted: SAL-0001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:07:06'),
+(90, 1, 1, 'staff', 1, 'sales', 'sales', '5', 'INSERT', NULL, '{\"master\":{\"invoice_no\":\"SAL-0001\",\"sale_date\":\"2026-12-26\",\"customer_id\":20,\"broker_id\":null,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":45,\"transport_charge\":56,\"labor_charge\":5,\"adjustment_amount\":0,\"broker_rate\":0,\"broker_commission\":0,\"net_total\":106,\"received_amount\":0,\"due_before_sale\":0,\"payment_account_id\":null,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":1,\"price_per_bag\":45,\"cost_per_bag\":0,\"labor_per_bag\":5,\"total_labor\":5,\"line_total\":45,\"profit_loss\":0}]}', 'Sale created: SAL-0001', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:07:25'),
+(91, 1, 1, 'staff', 1, 'party', 'parties', '25', 'INSERT', NULL, '{\"party_code\":null,\"party_name\":\"mim\",\"phone\":\"55\",\"email\":null,\"party_type\":\"Broker\",\"commission_type\":\"Per_Bag\",\"commission_rate\":0,\"business_name\":null,\"address\":null,\"opening_balance\":0,\"opening_balance_side\":\"Payable\",\"current_balance\":0,\"current_balance_side\":\"Payable\",\"is_active\":1,\"created_by\":1}', 'New party created: mim', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:07:38'),
+(92, 1, 1, 'staff', 1, 'sales', 'sales', '6', 'INSERT', NULL, '{\"master\":{\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":23,\"broker_id\":25,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":\"r\",\"gate_pass_no\":\"r\",\"items_subtotal\":56,\"transport_charge\":60,\"labor_charge\":67,\"adjustment_amount\":0,\"broker_rate\":2,\"broker_commission\":2,\"net_total\":183,\"received_amount\":78,\"due_before_sale\":0,\"payment_account_id\":47,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":1,\"price_per_bag\":56,\"cost_per_bag\":0,\"labor_per_bag\":67,\"total_labor\":67,\"line_total\":56,\"profit_loss\":0}]}', 'Sale created: SAL-0002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:08:08'),
+(93, 1, 1, 'staff', 1, 'sales', 'sales', '6', 'UPDATE', '{\"master\":{\"id\":\"6\",\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":\"23\",\"broker_id\":\"25\",\"warehouse_id\":\"1\",\"transport_mode\":\"By Truck\",\"vehicle_no\":\"r\",\"gate_pass_no\":\"r\",\"items_subtotal\":\"56.00\",\"transport_charge\":\"60.00\",\"labor_charge\":\"67.00\",\"adjustment_amount\":\"0.00\",\"broker_rate\":\"2.00\",\"broker_commission\":\"2.00\",\"net_total\":\"183.00\",\"received_amount\":\"78.00\",\"due_before_sale\":\"0.00\",\"payment_account_id\":\"47\",\"show_balance_on_print\":\"0\",\"show_due_on_print\":\"1\",\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 01:08:08\",\"updated_at\":null,\"customer_name\":\"Test Customr\",\"customer_phone\":\"0181444\",\"customer_address\":\"test\",\"broker_name\":\"mim\",\"warehouse_name\":\"Inventory\",\"total_bags\":\"1.00\",\"item_count\":\"1\"},\"details\":[{\"id\":\"6\",\"sale_id\":\"6\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"1.00\",\"price_per_bag\":\"56.00\",\"cost_per_bag\":\"600.00\",\"labor_per_bag\":\"67.00\",\"total_labor\":\"67.00\",\"line_total\":\"56.00\",\"profit_loss\":\"-544.00\",\"created_at\":\"2026-12-26 01:08:08\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', '{\"master\":{\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":23,\"broker_id\":25,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":\"r5\",\"gate_pass_no\":\"r55\",\"items_subtotal\":56,\"transport_charge\":60,\"labor_charge\":67,\"adjustment_amount\":0,\"broker_rate\":2,\"broker_commission\":2,\"net_total\":183,\"received_amount\":78,\"due_before_sale\":0,\"payment_account_id\":47,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":1,\"price_per_bag\":56,\"cost_per_bag\":0,\"labor_per_bag\":67,\"total_labor\":67,\"line_total\":56,\"profit_loss\":0}]}', 'Sale updated: SAL-0002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:15:10'),
+(94, 1, 1, 'staff', 1, 'sales', 'sales', '6', 'UPDATE', '{\"master\":{\"id\":\"6\",\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":\"23\",\"broker_id\":\"25\",\"warehouse_id\":\"1\",\"transport_mode\":\"By Truck\",\"vehicle_no\":\"r5\",\"gate_pass_no\":\"r55\",\"items_subtotal\":\"56.00\",\"transport_charge\":\"60.00\",\"labor_charge\":\"67.00\",\"adjustment_amount\":\"0.00\",\"broker_rate\":\"2.00\",\"broker_commission\":\"2.00\",\"net_total\":\"183.00\",\"received_amount\":\"78.00\",\"due_before_sale\":\"0.00\",\"payment_account_id\":\"47\",\"show_balance_on_print\":\"0\",\"show_due_on_print\":\"1\",\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 01:08:08\",\"updated_at\":\"2026-12-26 01:15:10\",\"customer_name\":\"Test Customr\",\"customer_phone\":\"0181444\",\"customer_address\":\"test\",\"broker_name\":\"mim\",\"warehouse_name\":\"Inventory\",\"total_bags\":\"1.00\",\"item_count\":\"1\"},\"details\":[{\"id\":\"7\",\"sale_id\":\"6\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"1.00\",\"price_per_bag\":\"56.00\",\"cost_per_bag\":\"600.00\",\"labor_per_bag\":\"67.00\",\"total_labor\":\"67.00\",\"line_total\":\"56.00\",\"profit_loss\":\"-544.00\",\"created_at\":\"2026-12-26 01:15:10\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', '{\"master\":{\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":23,\"broker_id\":25,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":\"r5\",\"gate_pass_no\":\"r55\",\"items_subtotal\":500,\"transport_charge\":60,\"labor_charge\":67,\"adjustment_amount\":0,\"broker_rate\":2,\"broker_commission\":2,\"net_total\":627,\"received_amount\":78,\"due_before_sale\":0,\"payment_account_id\":47,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":1,\"price_per_bag\":500,\"cost_per_bag\":0,\"labor_per_bag\":67,\"total_labor\":67,\"line_total\":500,\"profit_loss\":0}]}', 'Sale updated: SAL-0002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:15:23'),
+(95, 1, 1, 'staff', 1, 'sales', 'sales', '6', 'DELETE', '{\"master\":{\"id\":\"6\",\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":\"23\",\"broker_id\":\"25\",\"warehouse_id\":\"1\",\"transport_mode\":\"By Truck\",\"vehicle_no\":\"r5\",\"gate_pass_no\":\"r55\",\"items_subtotal\":\"500.00\",\"transport_charge\":\"60.00\",\"labor_charge\":\"67.00\",\"adjustment_amount\":\"0.00\",\"broker_rate\":\"2.00\",\"broker_commission\":\"2.00\",\"net_total\":\"627.00\",\"received_amount\":\"78.00\",\"due_before_sale\":\"0.00\",\"payment_account_id\":\"47\",\"show_balance_on_print\":\"0\",\"show_due_on_print\":\"1\",\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 01:08:08\",\"updated_at\":\"2026-12-26 01:15:23\",\"customer_name\":\"Test Customr\",\"customer_phone\":\"0181444\",\"customer_address\":\"test\",\"broker_name\":\"mim\",\"warehouse_name\":\"Inventory\",\"total_bags\":\"1.00\",\"item_count\":\"1\"},\"details\":[{\"id\":\"8\",\"sale_id\":\"6\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"1.00\",\"price_per_bag\":\"500.00\",\"cost_per_bag\":\"600.00\",\"labor_per_bag\":\"67.00\",\"total_labor\":\"67.00\",\"line_total\":\"500.00\",\"profit_loss\":\"-100.00\",\"created_at\":\"2026-12-26 01:15:23\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', NULL, 'Sale deleted: SAL-0002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:15:41'),
+(96, 1, 1, 'staff', 1, 'sales', 'sales', '7', 'INSERT', NULL, '{\"master\":{\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":23,\"broker_id\":null,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":2,\"transport_charge\":0,\"labor_charge\":3,\"adjustment_amount\":0,\"broker_rate\":0,\"broker_commission\":0,\"net_total\":5,\"received_amount\":0,\"due_before_sale\":0,\"payment_account_id\":null,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":1,\"price_per_bag\":2,\"cost_per_bag\":0,\"labor_per_bag\":3,\"total_labor\":3,\"line_total\":2,\"profit_loss\":0}]}', 'Sale created: SAL-0002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:18:27');
+INSERT INTO `audit_logs` (`id`, `user_id`, `credential_id`, `user_type`, `role_id`, `module_name`, `table_name`, `record_id`, `action_type`, `old_values`, `new_values`, `description`, `ip_address`, `user_agent`, `created_at`) VALUES
+(97, 1, 1, 'staff', 1, 'sales', 'sales', '7', 'UPDATE', '{\"master\":{\"id\":\"7\",\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":\"23\",\"broker_id\":null,\"warehouse_id\":\"1\",\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":\"2.00\",\"transport_charge\":\"0.00\",\"labor_charge\":\"3.00\",\"adjustment_amount\":\"0.00\",\"broker_rate\":\"0.00\",\"broker_commission\":\"0.00\",\"net_total\":\"5.00\",\"received_amount\":\"0.00\",\"due_before_sale\":\"0.00\",\"payment_account_id\":null,\"show_balance_on_print\":\"0\",\"show_due_on_print\":\"1\",\"narration\":null,\"created_by\":\"1\",\"created_at\":\"2026-12-26 01:18:27\",\"updated_at\":null,\"customer_name\":\"Test Customr\",\"customer_phone\":\"0181444\",\"customer_address\":\"test\",\"broker_name\":null,\"warehouse_name\":\"Inventory\",\"total_bags\":\"1.00\",\"item_count\":\"1\"},\"details\":[{\"id\":\"9\",\"sale_id\":\"7\",\"product_id\":\"1\",\"unit_id\":\"1\",\"bags\":\"1.00\",\"price_per_bag\":\"2.00\",\"cost_per_bag\":\"600.00\",\"labor_per_bag\":\"3.00\",\"total_labor\":\"3.00\",\"line_total\":\"2.00\",\"profit_loss\":\"-598.00\",\"created_at\":\"2026-12-26 01:18:27\",\"product_name\":\"অনজন কাটারি onjon katari\",\"unit_name\":\"২৫ কেজি বস্তা\"}]}', '{\"master\":{\"invoice_no\":\"SAL-0002\",\"sale_date\":\"2026-12-26\",\"customer_id\":23,\"broker_id\":null,\"warehouse_id\":1,\"transport_mode\":\"By Truck\",\"vehicle_no\":null,\"gate_pass_no\":null,\"items_subtotal\":2,\"transport_charge\":0,\"labor_charge\":3,\"adjustment_amount\":0,\"broker_rate\":0,\"broker_commission\":0,\"net_total\":5,\"received_amount\":0,\"due_before_sale\":0,\"payment_account_id\":null,\"show_balance_on_print\":0,\"show_due_on_print\":1,\"narration\":null,\"created_by\":1},\"details\":[{\"product_id\":1,\"unit_id\":1,\"bags\":1,\"price_per_bag\":2,\"cost_per_bag\":0,\"labor_per_bag\":3,\"total_labor\":3,\"line_total\":2,\"profit_loss\":0}]}', 'Sale updated: SAL-0002', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', '2026-12-26 01:19:07');
 
 -- --------------------------------------------------------
 
@@ -86,13 +124,6 @@ CREATE TABLE `broker_payments` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `broker_payments`
---
-
-INSERT INTO `broker_payments` (`id`, `payment_no`, `payment_date`, `broker_id`, `pay_account_id`, `payment_type`, `amount`, `narration`, `created_by`, `created_at`, `updated_at`) VALUES
-(1, 'BP-2612001', '2026-12-25', 19, 47, 'Advance', '40.00', '6', 1, '2026-12-25 05:24:37', NULL);
 
 -- --------------------------------------------------------
 
@@ -196,14 +227,6 @@ CREATE TABLE `customer_receipts` (
   `updated_at` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
---
--- Dumping data for table `customer_receipts`
---
-
-INSERT INTO `customer_receipts` (`id`, `receipt_no`, `receipt_date`, `customer_id`, `receive_account_id`, `receipt_type`, `amount`, `narration`, `created_by`, `created_at`, `updated_at`) VALUES
-(11, 'CR-2612001', '2026-12-25', 13, 44, 'Due', '5000.00', '5000', 1, '2026-12-25 03:06:35', '2026-12-25 03:07:01'),
-(12, 'CR-2612002', '2026-12-25', 12, 44, 'Advance', '6000.00', '', 1, '2026-12-25 04:52:17', NULL);
-
 -- --------------------------------------------------------
 
 --
@@ -227,6 +250,33 @@ CREATE TABLE `fiscal_years` (
 
 INSERT INTO `fiscal_years` (`id`, `fiscal_name`, `start_date`, `end_date`, `is_closed`, `closed_at`, `closed_by`, `created_at`) VALUES
 (1, 'FY 2025-2026', '2026-07-01', '2026-12-31', 0, NULL, NULL, '2026-12-23 16:02:07');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `inventory_stocks`
+--
+
+CREATE TABLE `inventory_stocks` (
+  `id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL DEFAULT 1,
+  `total_bags` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `reserved_bags` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `avg_price_per_bag` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `last_purchase_price` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `last_sale_price` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `stock_value` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `inventory_stocks`
+--
+
+INSERT INTO `inventory_stocks` (`id`, `product_id`, `warehouse_id`, `total_bags`, `reserved_bags`, `avg_price_per_bag`, `last_purchase_price`, `last_sale_price`, `stock_value`, `created_at`, `updated_at`) VALUES
+(2, 1, 1, '1.00', '0.00', '600.00', '650.00', '2.00', '600.00', '2026-12-25 18:33:55', '2026-12-25 19:19:07');
 
 -- --------------------------------------------------------
 
@@ -261,24 +311,31 @@ CREATE TABLE `ledger_entries` (
 --
 
 INSERT INTO `ledger_entries` (`id`, `entry_date`, `fiscal_year_id`, `voucher_no`, `voucher_type`, `account_id`, `party_id`, `party_role`, `reference_no`, `source_id`, `debit_amount`, `credit_amount`, `narration`, `remarks`, `approval_status`, `branch_id`, `created_by`, `created_at`, `updated_at`) VALUES
-(19, '2026-12-25', 1, 'OPN-2026-0010', 'Opening_Balance', 28, NULL, 'Supplier', 'OPN-2026-0010', 10, '500.00', '0.00', 'Opening Balance (Receivable) for litan', NULL, 'approved', 1, 1, '2026-12-24 18:04:43', NULL),
-(20, '2026-12-25', 1, 'OPN-2026-0010', 'Opening_Balance', 11, NULL, 'None', 'OPN-2026-0010', 10, '0.00', '500.00', 'Opening Balance Equity Offset for litan', NULL, 'approved', 1, 1, '2026-12-24 18:04:43', NULL),
-(31, '2026-12-25', 1, 'OPN-2026-0011', 'Opening_Balance', 25, NULL, 'Customer', 'OPN-2026-0011', 11, '200.00', '0.00', 'Opening Balance (Receivable) for Md Litan', NULL, 'approved', 1, 1, '2026-12-24 20:02:18', NULL),
-(32, '2026-12-25', 1, 'OPN-2026-0011', 'Opening_Balance', 11, NULL, 'None', 'OPN-2026-0011', 11, '0.00', '200.00', 'Opening Balance Equity Offset for Md Litan', NULL, 'approved', 1, 1, '2026-12-24 20:02:18', NULL),
-(35, '2026-12-25', 1, 'OPN-2026-0013', 'Opening_Balance', 25, 13, 'Customer', 'OPN-2026-0013', 13, '5000.00', '0.00', 'Opening Balance (Receivable) for Md Hasa Ali', NULL, 'approved', 1, 1, '2026-12-25 03:06:07', NULL),
-(36, '2026-12-25', 1, 'OPN-2026-0013', 'Opening_Balance', 11, NULL, 'None', 'OPN-2026-0013', 13, '0.00', '5000.00', 'Opening Balance Equity Offset for Md Hasa Ali', NULL, 'approved', 1, 1, '2026-12-25 03:06:07', NULL),
-(39, '2026-12-25', 1, 'CR-2612001', 'Receipt', 44, NULL, 'None', 'CR-2612001', 11, '5000.00', '0.00', '5000', NULL, 'approved', 1, 1, '2026-12-25 03:07:01', NULL),
-(40, '2026-12-25', 1, 'CR-2612001', 'Receipt', 25, 13, 'Customer', 'CR-2612001', 11, '0.00', '5000.00', '5000', NULL, 'approved', 1, 1, '2026-12-25 03:07:01', NULL),
-(41, '2026-12-25', 1, 'OPN-2026-0014', 'Opening_Balance', 31, 14, 'Supplier', 'OPN-2026-0014', 14, '0.00', '5000.00', 'Opening Balance (Payable) for Auto  Mill', NULL, 'approved', 1, 1, '2026-12-25 03:07:29', NULL),
-(42, '2026-12-25', 1, 'OPN-2026-0014', 'Opening_Balance', 11, NULL, 'None', 'OPN-2026-0014', 14, '5000.00', '0.00', 'Opening Balance Equity Offset for Auto  Mill', NULL, 'approved', 1, 1, '2026-12-25 03:07:29', NULL),
-(43, '2026-12-25', 1, 'OPN-2026-0015', 'Opening_Balance', 25, 15, 'Customer', 'OPN-2026-0015', 15, '50.00', '0.00', 'Opening Balance (Receivable) for M/S Rice Mill', NULL, 'approved', 1, 1, '2026-12-25 03:40:27', NULL),
-(44, '2026-12-25', 1, 'OPN-2026-0015', 'Opening_Balance', 11, NULL, 'None', 'OPN-2026-0015', 15, '0.00', '50.00', 'Opening Balance Equity Offset for M/S Rice Mill', NULL, 'approved', 1, 1, '2026-12-25 03:40:27', NULL),
-(47, '2026-12-25', 1, 'CR-2612002', 'Receipt', 44, NULL, 'None', 'CR-2612002', 12, '6000.00', '0.00', 'Received for Customer Advance (CR-2612002)', NULL, 'approved', 1, 1, '2026-12-25 04:52:17', NULL),
-(48, '2026-12-25', 1, 'CR-2612002', 'Receipt', 33, 12, 'Customer', 'CR-2612002', 12, '0.00', '6000.00', 'Customer Advance (CR-2612002)', NULL, 'approved', 1, 1, '2026-12-25 04:52:17', NULL),
-(49, '2026-12-25', 1, 'SP-2612001', 'Payment', 28, 14, 'Supplier', 'SP-2612001', 1, '55.00', '0.00', 'Supplier Advance (SP-2612001)', NULL, 'approved', 1, 1, '2026-12-25 05:14:09', NULL),
-(50, '2026-12-25', 1, 'SP-2612001', 'Payment', 47, NULL, 'None', 'SP-2612001', 1, '0.00', '55.00', 'Paid for Supplier Advance (SP-2612001)', NULL, 'approved', 1, 1, '2026-12-25 05:14:09', NULL),
-(51, '2026-12-25', 1, 'BP-2612001', 'Broker_Payment', 30, 19, 'Broker', 'BP-2612001', 1, '40.00', '0.00', '6', NULL, 'approved', 1, 1, '2026-12-25 05:24:37', NULL),
-(52, '2026-12-25', 1, 'BP-2612001', 'Broker_Payment', 47, NULL, 'None', 'BP-2612001', 1, '0.00', '40.00', '6', NULL, 'approved', 1, 1, '2026-12-25 05:24:37', NULL);
+(53, '2026-12-25', 1, 'OPN-2026-0020', 'Opening_Balance', 25, 20, 'Customer', 'OPN-2026-0020', 20, '5000.00', '0.00', 'Opening Balance (Receivable) for Md lItan', NULL, 'approved', 1, 1, '2026-12-25 14:30:53', NULL),
+(54, '2026-12-25', 1, 'OPN-2026-0020', 'Opening_Balance', 11, NULL, 'None', 'OPN-2026-0020', 20, '0.00', '5000.00', 'Opening Balance Equity Offset for Md lItan', NULL, 'approved', 1, 1, '2026-12-25 14:30:53', NULL),
+(65, '2026-12-25', 1, 'OPN-2026-0023', 'Opening_Balance', 25, 23, 'Customer', 'OPN-2026-0023', 23, '1500.00', '0.00', 'Opening Balance (Receivable) for Test Customr', NULL, 'approved', 1, 1, '2026-12-25 15:26:40', NULL),
+(66, '2026-12-25', 1, 'OPN-2026-0023', 'Opening_Balance', 11, NULL, 'None', 'OPN-2026-0023', 23, '0.00', '1500.00', 'Opening Balance Equity Offset for Test Customr', NULL, 'approved', 1, 1, '2026-12-25 15:26:40', NULL),
+(109, '2026-12-26', 1, '2612001', 'Purchase', 26, NULL, 'None', '2612001', 9, '500.00', '0.00', 'Rice Purchase Stock - Inv: 2612001', NULL, 'approved', 1, 1, '2026-12-25 18:33:55', NULL),
+(110, '2026-12-26', 1, '2612001', 'Purchase', 31, 22, 'Supplier', '2612001', 9, '0.00', '500.00', 'Supplier Bill Payable - Inv: 2612001', NULL, 'approved', 1, 1, '2026-12-25 18:33:55', NULL),
+(111, '2026-12-26', 1, '2612002', 'Purchase', 26, NULL, 'None', '2612002', 10, '1300.00', '0.00', 'Rice Purchase Stock - Inv: 2612002', NULL, 'approved', 1, 1, '2026-12-25 18:34:13', NULL),
+(112, '2026-12-26', 1, '2612002', 'Purchase', 31, 22, 'Supplier', '2612002', 10, '0.00', '1300.00', 'Supplier Bill Payable - Inv: 2612002', NULL, 'approved', 1, 1, '2026-12-25 18:34:13', NULL),
+(137, '2026-12-26', 1, 'SAL-0001', '', 25, 20, 'Customer', 'SAL-0001', 5, '106.00', '0.00', 'Customer Receivable - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(138, '2026-12-26', 1, 'SAL-0001', '', 12, NULL, 'None', 'SAL-0001', 5, '0.00', '45.00', 'Rice Sales Revenue - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(139, '2026-12-26', 1, 'SAL-0001', '', 42, NULL, 'None', 'SAL-0001', 5, '0.00', '56.00', 'Freight / Transport Billed - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(140, '2026-12-26', 1, 'SAL-0001', '', 39, NULL, 'None', 'SAL-0001', 5, '0.00', '5.00', 'Labour Cost Billed - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(141, '2026-12-26', 1, 'SAL-0001', '', 42, NULL, 'None', 'SAL-0001', 5, '56.00', '0.00', 'Freight / Transport Cost - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(142, '2026-12-26', 1, 'SAL-0001', '', 44, NULL, 'None', 'SAL-0001', 5, '0.00', '56.00', 'Cash/Bank Paid for Transport - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(143, '2026-12-26', 1, 'SAL-0001', '', 39, NULL, 'None', 'SAL-0001', 5, '5.00', '0.00', 'Labour Cost - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(144, '2026-12-26', 1, 'SAL-0001', '', 44, NULL, 'None', 'SAL-0001', 5, '0.00', '5.00', 'Cash/Bank Paid for Labor - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(145, '2026-12-26', 1, 'SAL-0001', '', 16, NULL, 'None', 'SAL-0001', 5, '600.00', '0.00', 'COGS - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(146, '2026-12-26', 1, 'SAL-0001', '', 26, NULL, 'None', 'SAL-0001', 5, '0.00', '600.00', 'Inventory Reduction - Inv: SAL-0001', NULL, 'approved', 1, 1, '2026-12-25 19:07:25', NULL),
+(196, '2026-12-26', 1, 'SAL-0002', '', 25, 23, 'Customer', 'SAL-0002', 7, '5.00', '0.00', 'Customer Receivable - Inv: SAL-0002', NULL, 'approved', 1, 1, '2026-12-25 19:19:07', NULL),
+(197, '2026-12-26', 1, 'SAL-0002', '', 12, NULL, 'None', 'SAL-0002', 7, '0.00', '2.00', 'Rice Sales Revenue - Inv: SAL-0002', NULL, 'approved', 1, 1, '2026-12-25 19:19:07', NULL),
+(198, '2026-12-26', 1, 'SAL-0002', '', 39, NULL, 'None', 'SAL-0002', 7, '0.00', '3.00', 'Labour Cost Billed - Inv: SAL-0002', NULL, 'approved', 1, 1, '2026-12-25 19:19:07', NULL),
+(199, '2026-12-26', 1, 'SAL-0002', '', 39, NULL, 'None', 'SAL-0002', 7, '3.00', '0.00', 'Labour Cost - Inv: SAL-0002', NULL, 'approved', 1, 1, '2026-12-25 19:19:07', NULL),
+(200, '2026-12-26', 1, 'SAL-0002', '', 44, NULL, 'None', 'SAL-0002', 7, '0.00', '3.00', 'Cash/Bank Paid for Labor - Inv: SAL-0002', NULL, 'approved', 1, 1, '2026-12-25 19:19:07', NULL),
+(201, '2026-12-26', 1, 'SAL-0002', '', 16, NULL, 'None', 'SAL-0002', 7, '600.00', '0.00', 'COGS - Inv: SAL-0002', NULL, 'approved', 1, 1, '2026-12-25 19:19:07', NULL),
+(202, '2026-12-26', 1, 'SAL-0002', '', 26, NULL, 'None', 'SAL-0002', 7, '0.00', '600.00', 'Inventory Reduction - Inv: SAL-0002', NULL, 'approved', 1, 1, '2026-12-25 19:19:07', NULL);
 
 -- --------------------------------------------------------
 
@@ -314,7 +371,7 @@ CREATE TABLE `login_credential` (
 --
 
 INSERT INTO `login_credential` (`id`, `user_type`, `user_id`, `role_id`, `username`, `email`, `phone_no`, `password_hash`, `must_change_password`, `failed_login_count`, `locked_until`, `otp_hash`, `otp_expiry`, `remember_token_hash`, `is_active`, `last_login_at`, `last_login_ip`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(1, 'staff', 1, 1, 'admin', NULL, NULL, '$2y$12$o3DsNWAfPeUlV.6ZbjUoMu7GUKOykbJGWGlty8Xw1.XOYepIPZa0K', 0, 0, NULL, NULL, NULL, NULL, 1, '2026-12-25 09:01:27', '::1', '2026-11-18 21:03:25', '2026-12-25 09:01:27', NULL);
+(1, 'staff', 1, 1, 'admin', NULL, NULL, '$2y$12$o3DsNWAfPeUlV.6ZbjUoMu7GUKOykbJGWGlty8Xw1.XOYepIPZa0K', 0, 0, NULL, NULL, NULL, NULL, 1, '2026-12-25 18:28:09', '::1', '2026-11-18 21:03:25', '2026-12-25 18:28:09', NULL);
 
 -- --------------------------------------------------------
 
@@ -354,13 +411,102 @@ CREATE TABLE `parties` (
 --
 
 INSERT INTO `parties` (`id`, `party_code`, `party_name`, `phone`, `email`, `party_type`, `commission_type`, `commission_rate`, `vat_reg_no`, `nid_no`, `tin_no`, `business_name`, `address`, `city`, `postal_code`, `opening_balance`, `opening_balance_side`, `current_balance`, `current_balance_side`, `photo`, `is_active`, `created_by`, `created_at`, `updated_at`) VALUES
-(12, NULL, 'Ali Hasan', '35544543', NULL, 'Customer', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, 'Tangail', NULL, NULL, '0.00', 'Receivable', '6000.00', 'Payable', NULL, 1, 1, '2026-12-25 03:04:21', '2026-12-25 04:52:17'),
-(13, NULL, 'Md Hasa Ali', '017282522', NULL, 'Customer', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, '555', NULL, NULL, '5000.00', 'Receivable', '0.00', 'Receivable', NULL, 1, 1, '2026-12-25 03:06:07', '2026-12-25 03:07:01'),
-(14, NULL, 'Auto  Mill', '0145455', NULL, 'Supplier', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, '', NULL, NULL, '5000.00', 'Payable', '4945.00', 'Payable', NULL, 1, 1, '2026-12-25 03:07:29', '2026-12-25 05:14:09'),
-(15, NULL, 'M/S Rice Mill', '08182625', NULL, 'Both', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, 'dhaka', NULL, NULL, '50.00', 'Receivable', '50.00', 'Receivable', NULL, 1, 1, '2026-12-25 03:40:27', NULL),
-(16, NULL, 'Alahi traders এলাহি ট্রেডার্স', '22222222', NULL, 'Customer', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, '', NULL, NULL, '0.00', 'Receivable', '0.00', 'Receivable', NULL, 1, 1, '2026-12-25 03:42:58', NULL),
-(18, NULL, 'ALiM', '0444', NULL, 'Supplier', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, '', NULL, NULL, '0.00', 'Payable', '0.00', 'Receivable', NULL, 1, 1, '2026-12-25 04:49:58', '2026-12-25 04:49:58'),
-(19, NULL, 'Mmam', '1111', NULL, 'Broker', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, '', NULL, NULL, '0.00', 'Receivable', '40.00', 'Receivable', NULL, 1, 1, '2026-12-25 05:24:21', '2026-12-25 05:24:37');
+(20, NULL, 'Md lItan', '3333', NULL, 'Customer', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, '', NULL, NULL, '5000.00', 'Receivable', '5106.00', 'Receivable', NULL, 1, 1, '2026-12-25 14:30:53', '2026-12-25 19:07:25'),
+(21, NULL, 'hasan', '555', NULL, 'Customer', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, '', NULL, NULL, '0.00', 'Receivable', '0.00', 'Receivable', NULL, 1, 1, '2026-12-25 14:31:03', '2026-12-25 16:25:35'),
+(22, NULL, 'M/S Rice mIll', '4444', NULL, 'Supplier', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, '', NULL, NULL, '0.00', 'Payable', '1800.00', 'Payable', NULL, 1, 1, '2026-12-25 14:55:34', '2026-12-25 18:34:13'),
+(23, NULL, 'Test Customr', '0181444', NULL, 'Customer', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, 'test', NULL, NULL, '1500.00', 'Receivable', '1505.00', 'Receivable', NULL, 1, 1, '2026-12-25 15:25:28', '2026-12-25 19:18:27'),
+(24, NULL, '44', '4', NULL, 'Supplier', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, '4', NULL, NULL, '0.00', 'Payable', '0.00', 'Receivable', NULL, 1, 1, '2026-12-25 17:53:50', '2026-12-25 18:27:10'),
+(25, NULL, 'mim', '55', NULL, 'Broker', 'Per_Bag', '0.00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0.00', 'Payable', '0.00', 'Receivable', NULL, 1, 1, '2026-12-25 19:07:38', '2026-12-25 19:15:41');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `products`
+--
+
+CREATE TABLE `products` (
+  `id` int(11) NOT NULL,
+  `product_code` varchar(50) DEFAULT NULL,
+  `product_name` varchar(255) NOT NULL,
+  `unit_id` int(11) NOT NULL,
+  `default_purchase_price` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `default_sale_price` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `description` text DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `products`
+--
+
+INSERT INTO `products` (`id`, `product_code`, `product_name`, `unit_id`, `default_purchase_price`, `default_sale_price`, `description`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, NULL, 'অনজন কাটারি onjon katari', 1, '500.00', '700.00', NULL, 1, '2026-12-25 16:53:26', '2026-12-25 16:53:59');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `purchases`
+--
+
+CREATE TABLE `purchases` (
+  `id` int(11) NOT NULL,
+  `purchase_date` date NOT NULL,
+  `invoice_no` varchar(100) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `supplier_id` int(11) NOT NULL,
+  `transport_mode` enum('By Truck','Self') NOT NULL DEFAULT 'By Truck',
+  `vehicle_no` varchar(100) DEFAULT NULL,
+  `gate_pass_no` varchar(100) DEFAULT NULL,
+  `total_bags` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `items_subtotal` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `transport_charge` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `labor_charge` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `adjustment_amount` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `net_total` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `paid_amount` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `payment_account_id` int(11) DEFAULT NULL,
+  `narration` text DEFAULT NULL,
+  `created_by` int(11) NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `purchases`
+--
+
+INSERT INTO `purchases` (`id`, `purchase_date`, `invoice_no`, `warehouse_id`, `supplier_id`, `transport_mode`, `vehicle_no`, `gate_pass_no`, `total_bags`, `items_subtotal`, `transport_charge`, `labor_charge`, `adjustment_amount`, `net_total`, `paid_amount`, `payment_account_id`, `narration`, `created_by`, `created_at`, `updated_at`) VALUES
+(9, '2026-12-26', '2612001', 1, 22, 'By Truck', NULL, NULL, '1.00', '500.00', '0.00', '0.00', '0.00', '500.00', '0.00', NULL, NULL, 1, '2026-12-25 18:33:55', NULL),
+(10, '2026-12-26', '2612002', 1, 22, 'By Truck', '22', '2', '2.00', '1300.00', '0.00', '0.00', '0.00', '1300.00', '0.00', NULL, NULL, 1, '2026-12-25 18:34:13', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `purchase_details`
+--
+
+CREATE TABLE `purchase_details` (
+  `id` int(11) NOT NULL,
+  `purchase_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `supplier_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `unit_id` int(11) NOT NULL,
+  `bags` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `price_per_bag` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `line_total` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `purchase_details`
+--
+
+INSERT INTO `purchase_details` (`id`, `purchase_id`, `warehouse_id`, `supplier_id`, `product_id`, `unit_id`, `bags`, `price_per_bag`, `line_total`, `created_at`) VALUES
+(11, 9, 1, 22, 1, 1, '1.00', '500.00', '500.00', '2026-12-25 18:33:55'),
+(12, 10, 1, 22, 1, 1, '2.00', '650.00', '1300.00', '2026-12-25 18:34:13');
 
 -- --------------------------------------------------------
 
@@ -384,6 +530,77 @@ CREATE TABLE `roles` (
 
 INSERT INTO `roles` (`id`, `name`, `slug`, `user_type`, `description`, `permissions`, `created_at`) VALUES
 (1, 'staff', 'staff', 'staff', 'কোটেশন চান ও নিজের অনুরোধ দেখেন', NULL, '2026-11-18 20:35:22');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sales`
+--
+
+CREATE TABLE `sales` (
+  `id` int(11) NOT NULL,
+  `invoice_no` varchar(50) NOT NULL,
+  `sale_date` date NOT NULL,
+  `customer_id` int(11) NOT NULL,
+  `broker_id` int(11) DEFAULT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `transport_mode` varchar(50) NOT NULL DEFAULT 'By Truck',
+  `vehicle_no` varchar(100) DEFAULT NULL,
+  `gate_pass_no` varchar(100) DEFAULT NULL,
+  `items_subtotal` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `transport_charge` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `labor_charge` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `adjustment_amount` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `broker_rate` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `broker_commission` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `net_total` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `received_amount` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `due_before_sale` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `payment_account_id` int(11) DEFAULT NULL,
+  `show_balance_on_print` tinyint(1) NOT NULL DEFAULT 1,
+  `show_due_on_print` tinyint(1) NOT NULL DEFAULT 1,
+  `narration` text DEFAULT NULL,
+  `created_by` int(11) DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `sales`
+--
+
+INSERT INTO `sales` (`id`, `invoice_no`, `sale_date`, `customer_id`, `broker_id`, `warehouse_id`, `transport_mode`, `vehicle_no`, `gate_pass_no`, `items_subtotal`, `transport_charge`, `labor_charge`, `adjustment_amount`, `broker_rate`, `broker_commission`, `net_total`, `received_amount`, `due_before_sale`, `payment_account_id`, `show_balance_on_print`, `show_due_on_print`, `narration`, `created_by`, `created_at`, `updated_at`) VALUES
+(5, 'SAL-0001', '2026-12-26', 20, NULL, 1, 'By Truck', NULL, NULL, '45.00', '56.00', '5.00', '0.00', '0.00', '0.00', '106.00', '0.00', '0.00', NULL, 0, 1, NULL, 1, '2026-12-25 19:07:25', NULL),
+(7, 'SAL-0002', '2026-12-26', 23, NULL, 1, 'By Truck', NULL, NULL, '2.00', '0.00', '3.00', '0.00', '0.00', '0.00', '5.00', '0.00', '0.00', NULL, 0, 1, NULL, 1, '2026-12-25 19:18:27', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sale_details`
+--
+
+CREATE TABLE `sale_details` (
+  `id` int(11) NOT NULL,
+  `sale_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `unit_id` int(11) NOT NULL,
+  `bags` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `price_per_bag` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `cost_per_bag` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `labor_per_bag` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_labor` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `line_total` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `profit_loss` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `sale_details`
+--
+
+INSERT INTO `sale_details` (`id`, `sale_id`, `product_id`, `unit_id`, `bags`, `price_per_bag`, `cost_per_bag`, `labor_per_bag`, `total_labor`, `line_total`, `profit_loss`, `created_at`) VALUES
+(5, 5, 1, 1, '1.00', '45.00', '600.00', '5.00', '5.00', '45.00', '-555.00', '2026-12-25 19:07:25'),
+(10, 7, 1, 1, '1.00', '2.00', '600.00', '3.00', '3.00', '2.00', '-598.00', '2026-12-25 19:19:07');
 
 -- --------------------------------------------------------
 
@@ -465,6 +682,73 @@ INSERT INTO `staff` (`id`, `full_name`, `designation`, `mobile_number`, `email`,
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `stock_movements`
+--
+
+CREATE TABLE `stock_movements` (
+  `id` int(11) NOT NULL,
+  `movement_date` date NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL DEFAULT 1,
+  `movement_type` enum('Purchase','Purchase_Edit','Sale','Sale_Edit','Purchase_Return','Sale_Return','Adjustment_In','Adjustment_Out') NOT NULL,
+  `reference_no` varchar(100) DEFAULT NULL,
+  `source_id` int(11) DEFAULT NULL,
+  `bags_in` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `bags_out` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `unit_cost` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `total_value` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `narration` text DEFAULT NULL,
+  `created_by` int(11) NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `stock_movements`
+--
+
+INSERT INTO `stock_movements` (`id`, `movement_date`, `product_id`, `warehouse_id`, `movement_type`, `reference_no`, `source_id`, `bags_in`, `bags_out`, `unit_cost`, `total_value`, `narration`, `created_by`, `created_at`) VALUES
+(1, '2026-12-25', 1, 1, 'Purchase', '2612001', 2, '4.00', '0.00', '500.00', '2000.00', 'Purchase - 2612001', 1, '2026-12-25 17:58:33'),
+(2, '2026-12-25', 1, 1, 'Purchase', '2612002', 3, '4.00', '0.00', '500.00', '2000.00', 'Purchase - 2612002', 1, '2026-12-25 18:00:02'),
+(3, '2026-12-26', 1, 1, 'Purchase', '2612003', 4, '4.00', '0.00', '500.00', '2000.00', 'Purchase - 2612003', 1, '2026-12-25 18:09:35'),
+(4, '2026-12-26', 1, 1, 'Purchase', '2612004', 5, '5.00', '0.00', '500.00', '2500.00', 'Purchase - 2612004', 1, '2026-12-25 18:16:34'),
+(5, '2026-12-26', 1, 1, 'Purchase_Edit', '2612004', 5, '0.00', '5.00', '500.00', '2500.00', 'Reverse Purchase_Edit - 2612004', 1, '2026-12-25 18:22:15'),
+(6, '2026-12-26', 1, 1, 'Purchase_Edit', '2612004', 5, '15.00', '0.00', '500.00', '7500.00', 'Purchase_Edit - 2612004', 1, '2026-12-25 18:22:15'),
+(7, '2026-12-26', 1, 1, 'Purchase_Edit', '2612004', 5, '0.00', '15.00', '500.00', '7500.00', 'Reverse Purchase_Edit - 2612004', 1, '2026-12-25 18:26:56'),
+(8, '2026-12-26', 1, 1, 'Purchase_Edit', '2612003', 4, '0.00', '4.00', '500.00', '2000.00', 'Reverse Purchase_Edit - 2612003', 1, '2026-12-25 18:27:06'),
+(9, '2026-12-26', 1, 1, 'Purchase_Edit', '2612002', 3, '0.00', '4.00', '500.00', '2000.00', 'Reverse Purchase_Edit - 2612002', 1, '2026-12-25 18:27:08'),
+(10, '2026-12-26', 1, 1, 'Purchase_Edit', '2612001', 2, '0.00', '4.00', '500.00', '2000.00', 'Reverse Purchase_Edit - 2612001', 1, '2026-12-25 18:27:10'),
+(11, '2026-12-26', 1, 1, 'Purchase', '2612001', 6, '1.00', '0.00', '500.00', '500.00', 'Purchase - 2612001', 1, '2026-12-25 18:28:03'),
+(12, '2026-12-26', 1, 1, 'Purchase', '2612002', 7, '2.00', '0.00', '1300.00', '2600.00', 'Purchase - 2612002', 1, '2026-12-25 18:28:24'),
+(13, '2026-12-26', 1, 1, 'Purchase_Edit', '2612002', 7, '0.00', '2.00', '1033.33', '2066.66', 'Reverse Purchase_Edit - 2612002', 1, '2026-12-25 18:28:55'),
+(14, '2026-12-26', 1, 1, 'Purchase_Edit', '2612002', 7, '2.00', '0.00', '650.00', '1300.00', 'Purchase_Edit - 2612002', 1, '2026-12-25 18:28:55'),
+(15, '2026-12-26', 1, 1, 'Purchase', '2612003', 8, '1.00', '0.00', '500.00', '500.00', 'Purchase - 2612003', 1, '2026-12-25 18:31:05'),
+(16, '2026-12-26', 1, 1, 'Purchase_Edit', '2612003', 8, '0.00', '1.00', '708.33', '708.33', 'Reverse Purchase_Edit - 2612003', 1, '2026-12-25 18:32:31'),
+(17, '2026-12-26', 1, 1, 'Purchase_Edit', '2612002', 7, '0.00', '2.00', '708.33', '1416.66', 'Reverse Purchase_Edit - 2612002', 1, '2026-12-25 18:33:34'),
+(18, '2026-12-26', 1, 1, 'Purchase_Edit', '2612001', 6, '0.00', '1.00', '708.33', '708.33', 'Reverse Purchase_Edit - 2612001', 1, '2026-12-25 18:33:36'),
+(19, '2026-12-26', 1, 1, 'Purchase', '2612001', 9, '1.00', '0.00', '500.00', '500.00', 'Purchase - 2612001', 1, '2026-12-25 18:33:55'),
+(20, '2026-12-26', 1, 1, 'Purchase', '2612002', 10, '2.00', '0.00', '650.00', '1300.00', 'Purchase - 2612002', 1, '2026-12-25 18:34:13'),
+(21, '2026-12-26', 1, 1, 'Sale', 'SAL-0001', 1, '0.00', '2.00', '600.00', '1200.00', 'Sale - SAL-0001', 1, '2026-12-25 18:54:22'),
+(22, '2026-12-26', 1, 1, 'Sale', 'SAL-0002', 2, '0.00', '1.00', '600.00', '600.00', 'Sale - SAL-0002', 1, '2026-12-25 18:59:16'),
+(23, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0002', 2, '1.00', '0.00', '600.00', '600.00', 'Reverse Sale_Edit - SAL-0002', 1, '2026-12-25 19:01:27'),
+(24, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0001', 1, '2.00', '0.00', '600.00', '1200.00', 'Reverse Sale_Edit - SAL-0001', 1, '2026-12-25 19:01:33'),
+(25, '2026-12-26', 1, 1, 'Sale', 'SAL-0001', 3, '0.00', '1.00', '600.00', '600.00', 'Sale - SAL-0001', 1, '2026-12-25 19:03:09'),
+(26, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0001', 3, '1.00', '0.00', '600.00', '600.00', 'Reverse Sale_Edit - SAL-0001', 1, '2026-12-25 19:05:20'),
+(27, '2026-12-26', 1, 1, 'Sale', 'SAL-0001', 4, '0.00', '2.00', '600.00', '1200.00', 'Sale - SAL-0001', 1, '2026-12-25 19:05:38'),
+(28, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0001', 4, '2.00', '0.00', '600.00', '1200.00', 'Reverse Sale_Edit - SAL-0001', 1, '2026-12-25 19:07:06'),
+(29, '2026-12-26', 1, 1, 'Sale', 'SAL-0001', 5, '0.00', '1.00', '600.00', '600.00', 'Sale - SAL-0001', 1, '2026-12-25 19:07:25'),
+(30, '2026-12-26', 1, 1, 'Sale', 'SAL-0002', 6, '0.00', '1.00', '600.00', '600.00', 'Sale - SAL-0002', 1, '2026-12-25 19:08:08'),
+(31, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0002', 6, '1.00', '0.00', '600.00', '600.00', 'Reverse Sale_Edit - SAL-0002', 1, '2026-12-25 19:15:10'),
+(32, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0002', 6, '0.00', '1.00', '600.00', '600.00', 'Sale_Edit - SAL-0002', 1, '2026-12-25 19:15:10'),
+(33, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0002', 6, '1.00', '0.00', '600.00', '600.00', 'Reverse Sale_Edit - SAL-0002', 1, '2026-12-25 19:15:23'),
+(34, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0002', 6, '0.00', '1.00', '600.00', '600.00', 'Sale_Edit - SAL-0002', 1, '2026-12-25 19:15:23'),
+(35, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0002', 6, '1.00', '0.00', '600.00', '600.00', 'Reverse Sale_Edit - SAL-0002', 1, '2026-12-25 19:15:41'),
+(36, '2026-12-26', 1, 1, 'Sale', 'SAL-0002', 7, '0.00', '1.00', '600.00', '600.00', 'Sale - SAL-0002', 1, '2026-12-25 19:18:27'),
+(37, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0002', 7, '1.00', '0.00', '600.00', '600.00', 'Reverse Sale_Edit - SAL-0002', 1, '2026-12-25 19:19:07'),
+(38, '2026-12-26', 1, 1, 'Sale_Edit', 'SAL-0002', 7, '0.00', '1.00', '600.00', '600.00', 'Sale_Edit - SAL-0002', 1, '2026-12-25 19:19:07');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `supplier_payments`
 --
 
@@ -482,12 +766,48 @@ CREATE TABLE `supplier_payments` (
   `updated_at` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- --------------------------------------------------------
+
 --
--- Dumping data for table `supplier_payments`
+-- Table structure for table `units`
 --
 
-INSERT INTO `supplier_payments` (`id`, `payment_no`, `payment_date`, `supplier_id`, `pay_account_id`, `payment_type`, `amount`, `narration`, `created_by`, `created_at`, `updated_at`) VALUES
-(1, 'SP-2612001', '2026-12-25', 14, 47, 'Advance', '55.00', '', 1, '2026-12-25 05:14:09', NULL);
+CREATE TABLE `units` (
+  `id` int(11) NOT NULL,
+  `unit_name` varchar(50) NOT NULL,
+  `short_name` varchar(20) NOT NULL,
+  `is_active` tinyint(1) DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `units`
+--
+
+INSERT INTO `units` (`id`, `unit_name`, `short_name`, `is_active`, `created_at`) VALUES
+(1, '২৫ কেজি বস্তা', '25KG', 1, '2026-11-17 21:59:27'),
+(2, '৫০ কেজি বস্তা', '50KG', 1, '2026-11-17 21:59:27');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `warehouses`
+--
+
+CREATE TABLE `warehouses` (
+  `id` int(11) NOT NULL,
+  `warehouse_name` varchar(150) NOT NULL,
+  `location` text DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `warehouses`
+--
+
+INSERT INTO `warehouses` (`id`, `warehouse_name`, `location`, `is_active`, `created_at`) VALUES
+(1, 'Inventory', NULL, 1, '2026-11-17 22:43:14');
 
 --
 -- Indexes for dumped tables
@@ -543,6 +863,15 @@ ALTER TABLE `fiscal_years`
   ADD KEY `idx_fiscal_closed` (`is_closed`);
 
 --
+-- Indexes for table `inventory_stocks`
+--
+ALTER TABLE `inventory_stocks`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_stock_product_warehouse` (`product_id`,`warehouse_id`),
+  ADD KEY `idx_stock_product` (`product_id`),
+  ADD KEY `idx_stock_warehouse` (`warehouse_id`);
+
+--
 -- Indexes for table `ledger_entries`
 --
 ALTER TABLE `ledger_entries`
@@ -571,10 +900,60 @@ ALTER TABLE `parties`
   ADD KEY `idx_parties_active` (`is_active`);
 
 --
+-- Indexes for table `products`
+--
+ALTER TABLE `products`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_products_code` (`product_code`),
+  ADD KEY `idx_products_unit` (`unit_id`),
+  ADD KEY `idx_products_active` (`is_active`);
+
+--
+-- Indexes for table `purchases`
+--
+ALTER TABLE `purchases`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_purchases_invoice` (`invoice_no`),
+  ADD KEY `idx_purchases_date` (`purchase_date`),
+  ADD KEY `idx_purchases_supplier` (`supplier_id`),
+  ADD KEY `idx_purchases_warehouse` (`warehouse_id`),
+  ADD KEY `idx_purchases_payment_acc` (`payment_account_id`);
+
+--
+-- Indexes for table `purchase_details`
+--
+ALTER TABLE `purchase_details`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_pur_details_purchase` (`purchase_id`),
+  ADD KEY `idx_pur_details_product` (`product_id`),
+  ADD KEY `idx_pur_details_supplier` (`supplier_id`),
+  ADD KEY `idx_pur_details_warehouse` (`warehouse_id`);
+
+--
 -- Indexes for table `roles`
 --
 ALTER TABLE `roles`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `sales`
+--
+ALTER TABLE `sales`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_sales_invoice` (`invoice_no`),
+  ADD KEY `idx_sales_date` (`sale_date`),
+  ADD KEY `idx_sales_customer` (`customer_id`),
+  ADD KEY `idx_sales_broker` (`broker_id`),
+  ADD KEY `idx_sales_warehouse` (`warehouse_id`),
+  ADD KEY `idx_sales_payment_acc` (`payment_account_id`);
+
+--
+-- Indexes for table `sale_details`
+--
+ALTER TABLE `sale_details`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_sale_details_sale` (`sale_id`),
+  ADD KEY `idx_sale_details_product` (`product_id`);
 
 --
 -- Indexes for table `settings`
@@ -591,6 +970,16 @@ ALTER TABLE `staff`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `stock_movements`
+--
+ALTER TABLE `stock_movements`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_stock_mov_date` (`movement_date`),
+  ADD KEY `idx_stock_mov_product` (`product_id`),
+  ADD KEY `idx_stock_mov_warehouse` (`warehouse_id`),
+  ADD KEY `idx_stock_mov_type` (`movement_type`);
+
+--
 -- Indexes for table `supplier_payments`
 --
 ALTER TABLE `supplier_payments`
@@ -601,6 +990,18 @@ ALTER TABLE `supplier_payments`
   ADD KEY `idx_supplier_payments_account` (`pay_account_id`);
 
 --
+-- Indexes for table `units`
+--
+ALTER TABLE `units`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `warehouses`
+--
+ALTER TABLE `warehouses`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -608,7 +1009,7 @@ ALTER TABLE `supplier_payments`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=98;
 
 --
 -- AUTO_INCREMENT for table `broker_payments`
@@ -626,7 +1027,7 @@ ALTER TABLE `chart_of_accounts`
 -- AUTO_INCREMENT for table `customer_receipts`
 --
 ALTER TABLE `customer_receipts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `fiscal_years`
@@ -635,10 +1036,16 @@ ALTER TABLE `fiscal_years`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
+-- AUTO_INCREMENT for table `inventory_stocks`
+--
+ALTER TABLE `inventory_stocks`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
 -- AUTO_INCREMENT for table `ledger_entries`
 --
 ALTER TABLE `ledger_entries`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=203;
 
 --
 -- AUTO_INCREMENT for table `login_credential`
@@ -650,13 +1057,43 @@ ALTER TABLE `login_credential`
 -- AUTO_INCREMENT for table `parties`
 --
 ALTER TABLE `parties`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+
+--
+-- AUTO_INCREMENT for table `products`
+--
+ALTER TABLE `products`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `purchases`
+--
+ALTER TABLE `purchases`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT for table `purchase_details`
+--
+ALTER TABLE `purchase_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `roles`
 --
 ALTER TABLE `roles`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `sales`
+--
+ALTER TABLE `sales`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `sale_details`
+--
+ALTER TABLE `sale_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `settings`
@@ -671,9 +1108,27 @@ ALTER TABLE `staff`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
+-- AUTO_INCREMENT for table `stock_movements`
+--
+ALTER TABLE `stock_movements`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
+
+--
 -- AUTO_INCREMENT for table `supplier_payments`
 --
 ALTER TABLE `supplier_payments`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `units`
+--
+ALTER TABLE `units`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `warehouses`
+--
+ALTER TABLE `warehouses`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
@@ -695,6 +1150,12 @@ ALTER TABLE `customer_receipts`
   ADD CONSTRAINT `fk_receipts_customer` FOREIGN KEY (`customer_id`) REFERENCES `parties` (`id`) ON UPDATE CASCADE;
 
 --
+-- Constraints for table `inventory_stocks`
+--
+ALTER TABLE `inventory_stocks`
+  ADD CONSTRAINT `fk_stock_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON UPDATE CASCADE;
+
+--
 -- Constraints for table `ledger_entries`
 --
 ALTER TABLE `ledger_entries`
@@ -703,11 +1164,47 @@ ALTER TABLE `ledger_entries`
   ADD CONSTRAINT `fk_ledger_party` FOREIGN KEY (`party_id`) REFERENCES `parties` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
+-- Constraints for table `purchases`
+--
+ALTER TABLE `purchases`
+  ADD CONSTRAINT `fk_purchases_payment_acc` FOREIGN KEY (`payment_account_id`) REFERENCES `chart_of_accounts` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_purchases_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `parties` (`id`) ON UPDATE CASCADE;
+
+--
+-- Constraints for table `purchase_details`
+--
+ALTER TABLE `purchase_details`
+  ADD CONSTRAINT `fk_pur_details_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_pur_details_purchase` FOREIGN KEY (`purchase_id`) REFERENCES `purchases` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_pur_details_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `parties` (`id`) ON UPDATE CASCADE;
+
+--
+-- Constraints for table `sales`
+--
+ALTER TABLE `sales`
+  ADD CONSTRAINT `fk_sales_broker` FOREIGN KEY (`broker_id`) REFERENCES `parties` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_sales_customer` FOREIGN KEY (`customer_id`) REFERENCES `parties` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_sales_payment_acc` FOREIGN KEY (`payment_account_id`) REFERENCES `chart_of_accounts` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `sale_details`
+--
+ALTER TABLE `sale_details`
+  ADD CONSTRAINT `fk_sale_details_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_sale_details_sale` FOREIGN KEY (`sale_id`) REFERENCES `sales` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
 -- Constraints for table `settings`
 --
 ALTER TABLE `settings`
   ADD CONSTRAINT `fk_settings_cash_acc` FOREIGN KEY (`default_cash_account_id`) REFERENCES `chart_of_accounts` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_settings_fiscal_year` FOREIGN KEY (`active_fiscal_year_id`) REFERENCES `fiscal_years` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `stock_movements`
+--
+ALTER TABLE `stock_movements`
+  ADD CONSTRAINT `fk_stock_mov_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `supplier_payments`

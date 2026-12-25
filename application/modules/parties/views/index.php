@@ -7,7 +7,7 @@
 
       <div class="card">
         <div class="card-body border-bottom">
-          <form class="filter-form" method="get" action="<?php echo base_url('main/parties'); ?>">
+          <form class="filter-form" method="get" action="<?php echo base_url('parties'); ?>">
     <div class="ff">
         <label class="form-label" for="fPartyType">Party Type</label>
         <select class="form-select" id="fPartyType" name="party_type" data-placeholder="All types" data-clear="1">
@@ -127,7 +127,7 @@
                                         </div>
                                     <?php endif; ?>
                                     <div class="small text-muted row-actions">
-                            <a href="<?php echo base_url('parties/view/' . $id); ?>">View</a>
+                            <a href="<?php echo base_url('parties/ledger/' . $id); ?>">View</a>
                             <a href="<?php echo base_url('parties/edit/' . $id); ?>">Edit</a>
                             <button type="button"
                                     class="link-btn text-danger p-0 border-0 bg-transparent align-baseline ms-1"
@@ -171,7 +171,7 @@
                                         <li><h6 class="dropdown-header">Set status</h6></li>
                                       
                                         <li><hr class="dropdown-divider"></li>
-                                        <li><a class="dropdown-item" href="<?php echo base_url('parties/view/' . $id); ?>"><i class="bi bi-person-circle"></i> Ledger / Details</a></li>
+                                        <li><a class="dropdown-item" href="<?php echo base_url('parties/ledger/' . $id); ?>"><i class="bi bi-person-circle"></i> Ledger / Details</a></li>
                                         <li><a class="dropdown-item" href="<?php echo base_url('parties/edit/' . $id); ?>"><i class="bi bi-pencil-square"></i> Edit / Update</a></li>
                                         <li><hr class="dropdown-divider"></li>
                                         <li>
