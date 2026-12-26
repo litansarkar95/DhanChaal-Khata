@@ -57,7 +57,7 @@
                            id="login_id"
                            name="login_id"
                            class="form-control"
-                           placeholder="যেমন: rahim_01 বা 017XXXXXXXX"
+                           placeholder="Enter Username"
                            value="<?php echo html_escape(set_value('login_id')); ?>"
                            required
                            autofocus>
@@ -65,7 +65,7 @@
         <div class="mb-3">
           <label class="form-label" for="password">Password</label>
           <div class="pw-wrap">
-            <input type="password" class="form-control" id="password"  name="password"  autocomplete="current-password" required>
+            <input type="password" class="form-control" id="password"   placeholder="Enter password"  name="password"  autocomplete="current-password" required>
             <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" title="Show / hide password"><i class="bi bi-eye"></i></button>
           </div>
         </div>
@@ -74,8 +74,8 @@
           <label class="form-check-label" for="remember" style="color:#475569">Remember me</label>
         </div>
         <button type="submit" class="btn btn-primary mb-3">Login</button>
-        <a href="#" class="d-block mb-3 text-primary text-decoration-none">Forgot Password?</a>
-        <button type="button" class="btn btn-outline-secondary">Find My Company</button>
+        <!-- <a href="#" class="d-block mb-3 text-primary text-decoration-none">Forgot Password?</a>
+        <button type="button" class="btn btn-outline-secondary">Find My Company</button> -->
       </form>
     </div>
   </div>

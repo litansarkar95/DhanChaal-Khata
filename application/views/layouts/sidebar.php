@@ -6,7 +6,21 @@
       </div>
       <ul class="menu">
         <li><a class="menu-link <?php echo ($active == 'dashboard') ? 'active' : ''; ?>" href="<?= base_url(); ?>admin"><i class="icon bi bi-house-fill" ></i><span class="label">Panel</span></a></li>
-       
+           <?php 
+                    $sales_setup = ['sales_list', 'create_sales' ];
+                    $is_active = in_array($active, $sales_setup);
+                ?>
+          <li>
+          <a class="menu-link <?php echo $is_active ? 'active' : ''; ?>" data-bs-toggle="collapse" href="#sub-sales" aria-expanded="true">
+            <i class="icon bi bi-receipt-cutoff"></i><span class="label">Sales</span><i class="bi bi-chevron-left chev"></i>
+          </a>
+          <ul class="submenu collapse <?php echo $is_active ? 'show' : ''; ?>" id="sub-sales">
+            <li><a href="<?= base_url(); ?>sales" class="<?php echo ($active == 'sales_list') ? 'active' : ''; ?>" >Sales List</a></li>
+            <li><a href="<?= base_url(); ?>sales/create" class="<?php echo ($active == 'create_sales') ? 'active' : ''; ?>" >Create Sales</a></li>
+          
+         
+          </ul>
+        </li>
         <!-- <li>
           <a class="menu-link active" data-bs-toggle="collapse" href="#sub-sales" aria-expanded="true">
             <i class="icon bi bi-receipt-cutoff"></i><span class="label">Sales</span><i class="bi bi-chevron-left chev"></i>
@@ -69,7 +83,7 @@
           </ul>
         </li>
          <?php 
-                    $id_reports_setup = ['audit_logs', 'day_book_ledger','party_ledger' ];
+                    $id_reports_setup = ['audit_logs', 'day_book_ledger','party_ledger','balance_sheet' ];
                     $is_active = in_array($active, $id_reports_setup);
                 ?>
           <li>
@@ -80,7 +94,7 @@
             <li><a href="<?= base_url(); ?>reports/audit_logs" class="<?php echo ($active == 'audit_logs') ? 'active' : ''; ?>" >Audit Logs</a></li>
             <li><a href="<?= base_url(); ?>reports/ledger_reports" class="<?php echo ($active == 'day_book_ledger') ? 'active' : ''; ?>" > Day Book Ledger</a></li>
             <li><a href="<?= base_url(); ?>reports/ledger_reports/party_ledger" class="<?php echo ($active == 'party_ledger') ? 'active' : ''; ?>" > Parties Ledger</a></li>
-            <li><a href="<?= base_url(); ?>parties/customer_receipts" class="<?php echo ($active == 'customer_receipts') ? 'active' : ''; ?>" >Customer Receipts</a></li>
+            <li><a href="<?= base_url(); ?>reports/balance_sheet" class="<?php echo ($active == 'balance_sheet') ? 'active' : ''; ?>" >Balance Sheet</a></li>
           
          
           </ul>

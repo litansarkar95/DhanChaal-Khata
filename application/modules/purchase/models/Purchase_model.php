@@ -1,13 +1,20 @@
-<?php
-defined('BASEPATH') OR exit('No direct script access allowed');
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Purchase_model extends CI_Model
 {
+    /** @var string|null */
+    public $last_error = null;
+
     public function __construct()
     {
         parent::__construct();
         $this->load->database();
         $this->load->model('parties/Party_ledger_model');
+    }
+
+    public function get_last_error()
+    {
+        return $this->last_error;
     }
 
     public function get_all_purchases($search = null)
@@ -58,14 +65,14 @@ class Purchase_model extends CI_Model
         return $this->db->get_where('warehouses', ['is_active' => 1])->result();
     }
 
-public function get_suppliers()
-{
-    return $this->db->where_in('party_type', ['Supplier', 'Both'])
-        ->where('is_active', 1)
-        ->order_by('party_name', 'ASC')
-        ->get('parties')
-        ->result();
-}
+    public function get_suppliers()
+    {
+        return $this->db->where_in('party_type', ['Supplier', 'Both'])
+            ->where('is_active', 1)
+            ->order_by('party_name', 'ASC')
+            ->get('parties')
+            ->result();
+    }
 
     public function get_units()
     {
@@ -124,6 +131,7 @@ public function get_suppliers()
         if (!$this->db->table_exists('fiscal_years')) {
             return null;
         }
+
         $row = $this->db->where('start_date <=', $date)
             ->where('end_date >=', $date)
             ->where('is_closed', 0)
@@ -138,8 +146,8 @@ public function get_suppliers()
      */
     public function generate_next_invoice_no($date = null)
     {
-        $ts     = (!empty($date) && strtotime((string) $date) !== false) ? strtotime((string) $date) : time();
-        $prefix = date('ym', $ts); // e.g., 2612
+        $ts = (!empty($date) && strtotime((string) $date) !== false) ? strtotime((string) $date) : time();
+        $prefix = date('ym', $ts);
 
         $row = $this->db->select("MAX(CAST(SUBSTRING(invoice_no, " . (strlen($prefix) + 1) . ") AS UNSIGNED)) AS max_num", false)
             ->from('purchases')
@@ -152,8 +160,51 @@ public function get_suppliers()
         return $prefix . str_pad($next_num, 3, '0', STR_PAD_LEFT);
     }
 
+    /**
+     * Block reversing/deleting/editing a purchase if its items were already sold
+     * or if a Sale occurred at/after this purchase.
+     */
+    private function assert_can_reverse_purchase_items($details, $purchase)
+    {
+        foreach ($details as $item) {
+            $product_id   = (int) $item->product_id;
+            $warehouse_id = (int) ($item->warehouse_id ?? ($purchase->warehouse_id ?? 1));
+            $bags_needed  = round((float) $item->bags, 2);
+
+            $stock = $this->db->get_where('inventory_stocks', [
+                'product_id'   => $product_id,
+                'warehouse_id' => $warehouse_id,
+            ])->row();
+
+            $current_bags = $stock ? round((float) $stock->total_bags, 2) : 0.00;
+
+            if ($current_bags < $bags_needed) {
+                throw new Exception(
+                    "এই পারচেজ ইনভয়েস ({$purchase->invoice_no}) ডিলিট বা এডিট করা যাবে না। " .
+                    "এর পণ্য ইতিমধ্যে সেল হয়ে গেছে। আগে সংশ্লিষ্ট সেলস ইনভয়েস ডিলিট বা এডিট করুন।"
+                );
+            }
+
+            $later_sale = $this->db->where('product_id', $product_id)
+                ->where('warehouse_id', $warehouse_id)
+                ->where('movement_type', 'Sale')
+                ->where('created_at >=', $purchase->created_at)
+                ->limit(1)
+                ->get('stock_movements')
+                ->row();
+
+            if ($later_sale) {
+                throw new Exception(
+                    "এই পারচেজ ইনভয়েস ({$purchase->invoice_no}) ডিলিট বা এডিট করা যাবে না, " .
+                    "কারণ এরপর সেলস ইনভয়েস ({$later_sale->reference_no}) তৈরি হয়েছে। আগে সেলস ইনভয়েস ডিলিট করুন।"
+                );
+            }
+        }
+    }
+
     public function insert_purchase($master_data, $details_data)
     {
+        $this->last_error = null;
         $this->db->trans_begin();
 
         try {
@@ -173,8 +224,9 @@ public function get_suppliers()
             }
 
             foreach ($details_data as $row) {
-                $bags       = round((float) $row['bags'], 2);
-                $price      = round((float) $row['price_per_bag'], 2);
+                $bags  = round((float) $row['bags'], 2);
+                $price = round((float) $row['price_per_bag'], 2);
+
                 $detail_row = [
                     'purchase_id'   => $purchase_id,
                     'warehouse_id'  => (int) ($row['warehouse_id'] ?? $warehouse_id),
@@ -187,6 +239,7 @@ public function get_suppliers()
                 ];
 
                 $this->db->insert('purchase_details', $detail_row);
+
                 $this->update_stock_add(
                     $detail_row['product_id'],
                     $detail_row['warehouse_id'],
@@ -208,21 +261,21 @@ public function get_suppliers()
 
             $this->db->trans_commit();
 
-           if (function_exists('audit_log')) {
-       audit_log('INSERT', 'purchases', $purchase_id, [
-        'module_name' => 'purchase',
-        'new_values'  => [
-            'master'  => $master_data,
-            'details' => $details_data,
-        ],
-        'description' => 'Purchase created: ' . $master_data['invoice_no'],
-    ]);
-}
-            
+            if (function_exists('audit_log')) {
+                audit_log('INSERT', 'purchases', $purchase_id, [
+                    'module_name' => 'purchase',
+                    'new_values'  => [
+                        'master'  => $master_data,
+                        'details' => $details_data,
+                    ],
+                    'description' => 'Purchase created: ' . $master_data['invoice_no'],
+                ]);
+            }
 
             return $purchase_id;
         } catch (Exception $e) {
             $this->db->trans_rollback();
+            $this->last_error = $e->getMessage();
             return false;
         }
     }
@@ -230,6 +283,7 @@ public function get_suppliers()
     public function update_purchase($id, $master_data, $details_data)
     {
         $id = (int) $id;
+        $this->last_error = null;
         $this->db->trans_begin();
 
         try {
@@ -239,6 +293,8 @@ public function get_suppliers()
             }
 
             $old_purchase    = $old_data['purchase'];
+            $this->assert_can_reverse_purchase_items($old_data['details'], $old_purchase);
+
             $old_supplier_id = (int) $old_purchase->supplier_id;
             $old_warehouse   = (int) ($old_purchase->warehouse_id ?? 1);
             $purchase_date   = $master_data['purchase_date'] ?? date('Y-m-d');
@@ -264,16 +320,17 @@ public function get_suppliers()
             $this->db->where('source_id', $id)
                 ->where_in('voucher_type', ['Purchase', 'Payment', 'Journal'])
                 ->delete('ledger_entries');
-            $this->db->where('purchase_id', $id)->delete('purchase_details');
 
+            $this->db->where('purchase_id', $id)->delete('purchase_details');
             $this->db->where('id', $id)->update('purchases', $master_data);
 
             $new_warehouse = (int) ($master_data['warehouse_id'] ?? 1);
             $new_supplier  = (int) ($master_data['supplier_id'] ?? 0);
 
             foreach ($details_data as $row) {
-                $bags       = round((float) $row['bags'], 2);
-                $price      = round((float) $row['price_per_bag'], 2);
+                $bags  = round((float) $row['bags'], 2);
+                $price = round((float) $row['price_per_bag'], 2);
+
                 $detail_row = [
                     'purchase_id'   => $id,
                     'warehouse_id'  => (int) ($row['warehouse_id'] ?? $new_warehouse),
@@ -286,6 +343,7 @@ public function get_suppliers()
                 ];
 
                 $this->db->insert('purchase_details', $detail_row);
+
                 $this->update_stock_add(
                     $detail_row['product_id'],
                     $detail_row['warehouse_id'],
@@ -315,23 +373,24 @@ public function get_suppliers()
             $this->db->trans_commit();
 
             if (function_exists('audit_log')) {
-    audit_log('UPDATE', 'purchases', $id, [
-        'module_name' => 'purchase',
-        'old_values'  => [
-            'master'  => (array) $old_purchase,
-            'details' => $old_data['details'],
-        ],
-        'new_values'  => [
-            'master'  => $master_data,
-            'details' => $details_data,
-        ],
-        'description' => 'Purchase updated: ' . $master_data['invoice_no'],
-    ]);
-}
+                audit_log('UPDATE', 'purchases', $id, [
+                    'module_name' => 'purchase',
+                    'old_values'  => [
+                        'master'  => (array) $old_purchase,
+                        'details' => $old_data['details'],
+                    ],
+                    'new_values'  => [
+                        'master'  => $master_data,
+                        'details' => $details_data,
+                    ],
+                    'description' => 'Purchase updated: ' . $master_data['invoice_no'],
+                ]);
+            }
 
             return true;
         } catch (Exception $e) {
             $this->db->trans_rollback();
+            $this->last_error = $e->getMessage();
             return false;
         }
     }
@@ -339,6 +398,7 @@ public function get_suppliers()
     public function delete_purchase($id)
     {
         $id = (int) $id;
+        $this->last_error = null;
         $this->db->trans_begin();
 
         try {
@@ -348,6 +408,10 @@ public function get_suppliers()
             }
 
             $old_purchase = $old_data['purchase'];
+
+            // Block deletion if sold or subsequent sales exist
+            $this->assert_can_reverse_purchase_items($old_data['details'], $old_purchase);
+
             $supplier_id  = (int) $old_purchase->supplier_id;
             $warehouse_id = (int) ($old_purchase->warehouse_id ?? 1);
             $delete_date  = date('Y-m-d');
@@ -369,6 +433,7 @@ public function get_suppliers()
             $this->db->where('source_id', $id)
                 ->where_in('voucher_type', ['Purchase', 'Payment', 'Journal'])
                 ->delete('ledger_entries');
+
             $this->db->where('purchase_id', $id)->delete('purchase_details');
             $this->db->where('id', $id)->delete('purchases');
 
@@ -383,19 +448,20 @@ public function get_suppliers()
             $this->db->trans_commit();
 
             if (function_exists('audit_log')) {
-    audit_log('DELETE', 'purchases', $id, [
-        'module_name' => 'purchase',
-        'old_values'  => [
-            'master'  => (array) $old_purchase,
-            'details' => $old_data['details'],
-        ],
-        'description' => 'Purchase deleted: ' . $old_purchase->invoice_no,
-    ]);
-}
+                audit_log('DELETE', 'purchases', $id, [
+                    'module_name' => 'purchase',
+                    'old_values'  => [
+                        'master'  => (array) $old_purchase,
+                        'details' => $old_data['details'],
+                    ],
+                    'description' => 'Purchase deleted: ' . $old_purchase->invoice_no,
+                ]);
+            }
 
             return true;
         } catch (Exception $e) {
             $this->db->trans_rollback();
+            $this->last_error = $e->getMessage();
             return false;
         }
     }
@@ -414,9 +480,10 @@ public function get_suppliers()
         ])->row();
 
         if ($stock) {
-            $old_bags   = (float) $stock->total_bags;
-            $old_price  = (float) $stock->avg_price_per_bag;
-            $old_value  = ($stock->stock_value !== null) ? (float) $stock->stock_value : round($old_bags * $old_price, 2);
+            $old_bags  = (float) $stock->total_bags;
+            $old_price = (float) $stock->avg_price_per_bag;
+            $old_value = ($stock->stock_value !== null) ? (float) $stock->stock_value : round($old_bags * $old_price, 2);
+
             $total_bags = round($old_bags + $new_bags, 2);
             $new_value  = round($old_value + $add_value, 2);
             $avg_price  = ($total_bags > 0) ? round($new_value / $total_bags, 2) : $new_price;
@@ -515,9 +582,7 @@ public function get_suppliers()
         $transport_coa_id = $this->get_coa_id('transport_cost', 'Expense');
         $labor_coa_id     = $this->get_coa_id('labor_cost', 'Expense');
         $adj_expense_coa  = $this->get_coa_id('purchase_adjustment', 'Expense');
-        $pay_coa_id       = !empty($master_data['payment_account_id'])
-            ? (int) $master_data['payment_account_id']
-            : $this->get_coa_id('cash_in_hand', 'Cash');
+        $pay_coa_id       = !empty($master_data['payment_account_id']) ? (int) $master_data['payment_account_id'] : $this->get_coa_id('cash_in_hand', 'Cash');
 
         $rows = [];
 
